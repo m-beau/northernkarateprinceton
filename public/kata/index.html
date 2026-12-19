@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="kuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kata Curriculum · Prototype</title>
+  <meta name="claude:search" content="A karate kata and kobudo curriculum reference arranged by belt stage, from Shodan to Rokudan plus optional forms and self-defence drills. Each form shows its meaning, notes and a linked demonstration video where one exists. A sticky mountain climb shows the climb through each black belt rank and its title. Like a dojo syllabus or grading guide.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Dark mode: use the saved choice, or the device setting, before the page draws.
+    try { const m = localStorage.getItem("kata-mode") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.mode = m; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <img src="img/nks-logo.png" alt="Northern Karate Schools">
+    <p class="loader-text">Loading the curriculum</p>
+  </div>
+  <header class="masthead">
+    <div class="brand">
+      <div class="seal" aria-hidden="true"><span>型</span></div>
+      <div>
+        <p class="eyebrow" id="brandEyebrow">Curriculum reference</p>
+        <h1 id="brandTitle">Kata Curriculum</h1>
+        <p class="tagline" id="brandTagline">What good looks like, stage by stage.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="streak-tile" id="streakTile" role="status"></div>
+      <button type="button" class="mode-toggle" id="modeToggle" aria-pressed="false">
+        <svg class="sun-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+        <span class="mode-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="sticky-top" id="stickyTop">
+    <section class="climb" id="climb" aria-label="Belt climb"></section>
+    <nav class="stage-nav" id="stageNav" aria-label="Stages"></nav>
+  </div>
+
+  <section class="hero">
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search kata, meaning, style or weapon" aria-label="Search the curriculum">
+      <div class="chips" id="catChips"></div>
+    </div>
+  </section>
+
+  <main id="stages"></main>
+
+  <footer class="foot">
+    <p>Prototype built from the NKS kata spreadsheet (Core kata, Core self-defence and Optional tabs). Kata are placed by belt as in the Northern Karate student guide. The “What good looks like” notes and the rank titles are drafts for the school to confirm.</p>
+  </footer>
+
+  <dialog id="player" aria-label="Video player">
+    <div class="player-inner">
+      <button type="button" class="close" id="closePlayer" aria-label="Close video">×</button>
+      <div class="frame" id="frame"></div>
+      <p class="player-caption" id="playerCaption"></p>
+      <div class="voice-bar" id="voiceBar"></div>
+    </div>
+  </dialog>
+
+  <dialog id="reader" class="reader" aria-label="Guide book">
+    <div class="reader-bar">
+      <p class="reader-title"><strong id="bookTitle"></strong> <span id="bookCount" aria-live="polite"></span></p>
+      <button type="button" class="reader-btn" id="bookZoomBtn" aria-label="Read these pages up close">Zoom</button>
+      <button type="button" class="close" id="bookClose" aria-label="Close the book">×</button>
+    </div>
+    <div class="book-stage" id="bookStage"></div>
+    <button type="button" class="book-arrow prev" id="bookPrev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="book-arrow next" id="bookNext" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="reader-hint">Click a page or drag a corner to turn it</p>
+    <div class="book-zoom" id="bookZoom" hidden>
+      <button type="button" class="close" id="bookZoomClose" aria-label="Back to the book">×</button>
+      <div id="bookZoomPages"></div>
+    </div>
+  </dialog>
+
+  <!-- app.js first: it sets window.RANK_TITLES, which mountain.js reads when it builds the trail. -->
+  <script src="app.js"></script>
+  <script src="mountain.js"></script>
+  <script src="games.js"></script>
+  <script src="voice.js"></script>
+  </body>
+</html>

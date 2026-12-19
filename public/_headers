@@ -1,0 +1,3 @@
+# Keep the kata curriculum app out of search results until it sits behind the student sign-in.
+/kata/*
+  X-Robots-Tag: noindex
