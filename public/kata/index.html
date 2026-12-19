@@ -12,11 +12,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
+    // Sign-in screen: until a student is signed in, hide the curriculum before the page draws (auth.js runs the screen).
+    // nks-preview is only set by the "look around" button that preview copies of the app offer.
+    try { if (!localStorage.getItem("sb-zzwwsylmewwetplactmt-auth-token") && !sessionStorage.getItem("nks-preview")) document.documentElement.dataset.auth = "locked"; } catch (e) { document.documentElement.dataset.auth = "locked"; }
+  </script>
+  <script>
     // Dark mode: use the saved choice, or the device setting, before the page draws.
     try { const m = localStorage.getItem("kata-mode") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.mode = m; } catch (e) {}
   </script>
 </head>
 <body>
+  <!-- Sign-in screen. Shown instead of the curriculum until a student signs in with an emailed link. -->
+  <section class="auth-gate" id="authGate" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <img class="gate-logo" src="img/nks-logo.png" alt="Northern Karate Schools">
+      <p class="eyebrow">Northern Karate Princeton</p>
+      <h1 id="gateTitle">Kata curriculum</h1>
+      <p class="gate-note">Sign in with your email to see the curriculum. We'll email you a link, no password needed.</p>
+      <form class="auth-email gate-form" novalidate>
+        <label for="gateEmail">Email</label>
+        <input id="gateEmail" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+        <button type="submit" class="auth-primary">Email me a sign-in link</button>
+      </form>
+      <p class="auth-msg" role="status" aria-live="polite"></p>
+      <p class="gate-back"><a href="../">Back to Northern Karate Princeton</a></p>
+    </div>
+  </section>
   <div class="loader" id="loader" role="status" aria-live="polite">
     <img src="img/nks-logo.png" alt="Northern Karate Schools">
     <p class="loader-text">Loading the curriculum</p>

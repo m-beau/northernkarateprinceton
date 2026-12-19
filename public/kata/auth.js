@@ -1,6 +1,8 @@
-// Student sign-in (Supabase): an emailed sign-in link, or Google.
-// Signed-in students get their streak, runs and stamps saved to their account, so progress follows
-// them to any device. Without signing in, the app works as before and keeps progress in this browser.
+// Student sign-in (Supabase): an emailed sign-in link, no passwords.
+// The curriculum stays behind a sign-in screen until a student signs in (index.html hides it before
+// the page draws). Signed-in students get their streak, runs and stamps saved to their account, so
+// progress follows them to any device.
+// A preview copy of the app can set window.NKS_PREVIEW = true to offer "look around without signing in".
 //
 // Load order: vendor/supabase.js, then this file, then app.js and games.js. This file must run before
 // games.js, because games.js reads window.NKS_USER once, when it loads.
@@ -16,8 +18,13 @@
   const syncKey = (id) => "kata-sync:" + id; // "clean" once this device's copy is saved to the account
 
   // If the website itself already signed the student in (it set NKS_USER), leave sign-in to it.
-  if (window.NKS_USER && window.NKS_USER.id && window.NKS_USER.source !== "supabase") return;
-  if (!window.supabase || typeof window.supabase.createClient !== "function") return;
+  if (window.NKS_USER && window.NKS_USER.id && window.NKS_USER.source !== "supabase") { delete document.documentElement.dataset.auth; return; }
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    // Sign-in can't load (offline, or blocked): say so on the sign-in screen.
+    const off = () => { const m = document.querySelector("#authGate .auth-msg"); if (m) m.textContent = "Sign-in isn't available right now. Please check your connection and try again."; };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", off); else off();
+    return;
+  }
 
   const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -144,7 +151,6 @@
   // ---------- Sign in button and panel ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const personIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  const googleIcon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
   let btn, dlg;
 
   function paintButton() {
@@ -163,9 +169,7 @@
         <div class="auth-actions"><button type="button" class="auth-primary" data-auth="signout">Sign out</button></div>`;
     }
     return `<h2 id="authTitle">Sign in to save your progress</h2>
-      <p class="auth-note">Your streak, practice runs and stamps follow you to any device.</p>
-      <button type="button" class="auth-google" data-auth="google">${googleIcon}<span>Continue with Google</span></button>
-      <p class="auth-or"><span>or</span></p>
+      <p class="auth-note">We'll email you a link, no password needed. Your streak, practice runs and stamps then follow you to any device.</p>
       <form class="auth-email" novalidate>
         <label for="authEmail">Email</label>
         <input id="authEmail" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
@@ -181,21 +185,16 @@
     if (first) first.focus();
   }
   const close = () => { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); };
-  const msg = (t, bad) => { const m = dlg.querySelector(".auth-msg"); if (m) { m.textContent = t; m.classList.toggle("bad", !!bad); } };
+  const msgIn = (box) => (t, bad) => { const m = box && box.querySelector(".auth-msg"); if (m) { m.textContent = t; m.classList.toggle("bad", !!bad); } };
 
-  async function emailLink(form) {
-    const email = form.querySelector("#authEmail").value.trim();
+  async function emailLink(form, msg) {
+    const email = form.querySelector("input[type=email]").value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg("Please enter your email address.", true); return; }
     const b = form.querySelector("button"); b.disabled = true; msg("Sending…");
     const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: here(), shouldCreateUser: true } });
     b.disabled = false;
-    if (error) msg(/rate|limit|seconds/i.test(error.message) ? "Too many emails just now. Please wait a minute and try again." : "That didn't send. Please check the address and try again.", true);
-    else msg(`Check your email at ${email} and tap the link to sign in. You can close this.`);
-  }
-  async function google() {
-    msg("Opening Google…");
-    const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here() } });
-    if (error) msg(/not enabled|unsupported/i.test(error.message) ? "Google sign-in isn't switched on yet. Please use the email link for now." : "Google sign-in didn't start. Please try again.", true);
+    if (error) msg(/rate|limit|seconds/i.test(error.message) ? "Too many emails just now. Please wait a minute and try again." : /signups? not allowed|not found|not authori[sz]ed/i.test(error.message) ? "That email isn't on the list yet. Please ask your instructor to add it." : "That didn't send. Please check the address and try again.", true);
+    else msg(`Check your email at ${email} and tap the link to sign in.`);
   }
   async function signOut() {
     if (pending && signedInId) { const d = pending; pending = null; clearTimeout(timer); await push(signedInId, d); }
@@ -218,10 +217,31 @@
     dlg.addEventListener("click", (e) => {
       if (e.target === dlg || e.target.closest(".auth-close")) return close();
       const a = e.target.closest("[data-auth]");
-      if (a && a.dataset.auth === "google") google();
       if (a && a.dataset.auth === "signout") signOut();
     });
-    dlg.addEventListener("submit", (e) => { e.preventDefault(); emailLink(e.target); });
+    dlg.addEventListener("submit", (e) => { e.preventDefault(); emailLink(e.target, msgIn(dlg)); });
+    gate();
+  }
+
+  // ---------- The sign-in screen in front of the curriculum ----------
+  function gate() {
+    const g = document.getElementById("authGate");
+    if (!g) return;
+    const say = msgIn(g);
+    const form = g.querySelector("form");
+    if (form) form.addEventListener("submit", (e) => { e.preventDefault(); emailLink(form, say); });
+    const h = location.hash || "";
+    if (/error_code=otp_expired|error=access_denied/.test(h)) say("That sign-in link has expired or was already used. Enter your email for a new one.", true);
+    else if (/access_token=|[?&]code=/.test(h + location.search)) say("Signing you in…");
+    if (window.NKS_PREVIEW && !g.querySelector(".gate-preview")) {
+      const p = document.createElement("button");
+      p.type = "button"; p.className = "gate-preview"; p.textContent = "Look around without signing in (preview only)";
+      p.addEventListener("click", () => {
+        try { sessionStorage.setItem("nks-preview", "1"); location.reload(); }
+        catch (e) { delete document.documentElement.dataset.auth; dispatchEvent(new Event("resize")); }
+      });
+      g.querySelector(".gate-card").append(p);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
