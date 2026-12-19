@@ -662,3 +662,11 @@ dialog.reader::backdrop { background: #121110; }
 /* Facebook video thumbnail: no preview image comes from Facebook, so show the school logo. */
 .thumb.fb { background: #1b1d21; }
 .thumb.fb img { object-fit: contain; padding: 14% 0; opacity: .85; }
+
+/* ---------- Back to the main website ---------- */
+.site-bar { background: #141414; padding: 0 max(24px, calc((100vw - 1152px)/2)); }
+.site-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 2px; color: #fff; font: 600 14px var(--font-body); text-decoration: none; }
+.site-back svg { width: 18px; height: 18px; }
+.site-back:hover { text-decoration: underline; }
+.site-back:focus-visible { outline: 3px solid var(--accent, #c8102e); outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 600px) { .site-bar { padding: 0 16px; } .site-back { font-size: 13px; } }
