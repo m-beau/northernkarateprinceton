@@ -22,7 +22,7 @@ You need to add the environment variable in your Cloudflare Pages dashboard:
 5. Click **Add variable**
 6. Add the following:
    - **Variable name:** `RESEND_API_KEY`
-   - **Value:** `re_dNidV8wH_QHysJ1WsPo96qFvHziPCTdXw`
+   - **Value:** `your Resend API key (keep it out of this repo; copy it from the Resend dashboard)`
    - **Environment:** Production (and Preview if you want it to work on preview deployments)
 7. Click **Save**
 8. **Redeploy** your site for the changes to take effect
