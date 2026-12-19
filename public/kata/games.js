@@ -18,7 +18,21 @@
   try { P = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   // The daily/weekly switch and Instructor view are gone for now: the streak counts by day, and sign-off and bonus days wait for instructor accounts.
   P.mode = "daily"; P.instructor = false;
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
+    // auth.js sets this when a student is signed in, to copy progress to their account.
+    if (typeof window.NKS_SYNC === "function") { try { window.NKS_SYNC(P); } catch (e) {} }
+  };
+  // auth.js uses this to read progress and to load the merged copy from the student's account.
+  window.NKS_PROGRESS = {
+    key: KEY,
+    get: () => JSON.parse(JSON.stringify(P)),
+    replace(obj) {
+      P = Object.assign(blank(), obj || {}); P.mode = "daily"; P.instructor = false;
+      try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
+      if (typeof window.gamesPaint === "function") window.gamesPaint();
+    },
+  };
 
   // ---------- Dates and streaks ----------
   const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

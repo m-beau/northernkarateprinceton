@@ -88,6 +88,9 @@
   </dialog>
 
   <!-- app.js first: it sets window.RANK_TITLES, which mountain.js reads when it builds the trail. -->
+  <!-- Sign-in: supabase-js (MIT, see vendor/supabase.LICENSE), then auth.js. Both before games.js. -->
+  <script src="vendor/supabase.js"></script>
+  <script src="auth.js"></script>
   <script src="app.js"></script>
   <script src="mountain.js"></script>
   <script src="games.js"></script>
