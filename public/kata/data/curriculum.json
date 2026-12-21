@@ -15,48 +15,84 @@
    "about": "https://en.wikipedia.org/wiki/Pinan",
    "videos": [
     {
-     "id": "b895xrRJmEA",
-     "title": "Heian Shodan",
-     "channel": "",
-     "source": "hart",
+     "id": "JditcYtdRW4",
+     "title": "Heian Shodan front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed",
-     "label": "Shodan"
+     "label": "Front"
     },
     {
-     "id": "Ed922cctLC0",
-     "title": "Heian Nidan",
-     "channel": "Northern Karate Aurora",
-     "source": "found",
+     "id": "LOhw2fK1j5U",
+     "title": "Heian Shodan rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed",
-     "label": "Nidan",
-     "quality": "1080p"
+     "label": "Rear"
     },
     {
-     "id": "I4DVOFdk0s8",
-     "title": "Heian Sandan",
-     "channel": "Northern Karate Aurora",
-     "source": "found",
+     "id": "xrZkES3uW-c",
+     "title": "Heian Nidan front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed",
-     "label": "Sandan",
-     "quality": "1080p"
+     "label": "Front"
     },
     {
-     "id": "BlYT6UXdMrA",
-     "title": "Heian Yondan",
-     "channel": "Northern Karate Aurora",
-     "source": "found",
+     "id": "gtRcJyCa5Eo",
+     "title": "Heian Nidan rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed",
-     "label": "Yondan",
-     "quality": "1080p"
+     "label": "Rear"
     },
     {
-     "id": "76q5ElUWSZ8",
-     "title": "Heian Godan",
-     "channel": "Northern Karate Aurora",
-     "source": "found",
+     "id": "cQopBMFzoqs",
+     "title": "Heian Sandan front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed",
-     "label": "Godan",
-     "quality": "1080p"
+     "label": "Front"
+    },
+    {
+     "id": "e4VuVEQNZ4s",
+     "title": "Heian Sandan rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
+    },
+    {
+     "id": "KfyM9sgdIYw",
+     "title": "Heian Yondan front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Front"
+    },
+    {
+     "id": "ErIMYl9COvI",
+     "title": "Heian Yondan rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
+    },
+    {
+     "id": "mGOHYMiK1PE",
+     "title": "Heian Godan front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Front"
+    },
+    {
+     "id": "qDNm63YbxX8",
+     "title": "Heian Godan rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
     }
    ]
   },
@@ -86,12 +122,20 @@
    "about": "https://en.wikipedia.org/wiki/Passai",
    "videos": [
     {
-     "id": "aFzMhzozzFk",
-     "title": "Bassai Dai",
-     "channel": "Northern Karate Aurora",
-     "source": "found",
+     "id": "4i2h2_6eJow",
+     "title": "Bassai front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed",
-     "quality": "1080p"
+     "label": "Front"
+    },
+    {
+     "id": "1_oJUlYw1W0",
+     "title": "Bassai rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
     }
    ]
   },
@@ -108,12 +152,20 @@
    "about": "https://en.wikipedia.org/wiki/Jion_kata_group",
    "videos": [
     {
-     "id": "XwhLn-LRBz0",
-     "title": "Jion",
-     "channel": "Northern Karate Aurora",
-     "source": "found",
+     "id": "5oaumT5MUXY",
+     "title": "Jion front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed",
-     "quality": "1080p"
+     "label": "Front"
+    },
+    {
+     "id": "mj2KMsL4-SE",
+     "title": "Jion rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
     }
    ]
   },
@@ -130,12 +182,20 @@
    "about": "https://en.wikipedia.org/wiki/Enpi_(kata)",
    "videos": [
     {
-     "id": "VVLsBCkVtrE",
-     "title": "Enpi",
-     "channel": "Northern Karate Aurora",
-     "source": "found",
+     "id": "hdw7YIeAtQA",
+     "title": "Enpi front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed",
-     "quality": "1080p"
+     "label": "Front"
+    },
+    {
+     "id": "0HjTLSfre5o",
+     "title": "Enpi rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
     }
    ]
   },
@@ -152,12 +212,20 @@
    "about": "https://en.wikipedia.org/wiki/K%C5%ABsank%C5%AB_(kata)",
    "videos": [
     {
-     "id": "hSuCuHWBEmQ",
-     "title": "Kanku Dai",
-     "channel": "Northern Karate Aurora",
-     "source": "found",
+     "id": "dJVyNLGg3jU",
+     "title": "Kanku Dai front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed",
-     "quality": "1080p"
+     "label": "Front"
+    },
+    {
+     "id": "n8v-_d-6A7c",
+     "title": "Kanku Dai rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
     }
    ]
   },
@@ -174,12 +242,20 @@
    "about": "https://en.wikipedia.org/wiki/K%C5%ABsank%C5%AB_(kata)",
    "videos": [
     {
-     "id": "4tDelb_Vwr8",
-     "title": "Kanku Sho",
-     "channel": "Northern Karate Aurora",
-     "source": "found",
+     "id": "M1vJYKVMnmw",
+     "title": "Kanku Sho front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed",
-     "quality": "1080p"
+     "label": "Front"
+    },
+    {
+     "id": "bz4QQbwwHEc",
+     "title": "Kanku Sho rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
     }
    ]
   },
@@ -196,11 +272,52 @@
    "about": "https://web.archive.org/web/20231201160608/https://ryukyu-bugei.com/?p=6341",
    "videos": [
     {
-     "id": "VHwIM5HRwXw",
-     "title": "Suishi no Kan",
-     "channel": "Northern Karate Markham",
-     "source": "found",
-     "confidence": "confirmed"
+     "id": "QT2MRdxdyo8",
+     "title": "Suishi no Kon front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Front"
+    },
+    {
+     "id": "jJUb0I_NovM",
+     "title": "Suishi no Kon rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
+    },
+    {
+     "id": "8IEw9mub1_8",
+     "title": "Suishi no Kon part 1 front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Part 1 front"
+    },
+    {
+     "id": "jPAalXdVa4E",
+     "title": "Suishi no Kon part 1 rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Part 1 rear"
+    },
+    {
+     "id": "6BbHO3kN2xA",
+     "title": "Suishi no Kon part 2 front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Part 2 front"
+    },
+    {
+     "id": "PkM0jvBoqH0",
+     "title": "Suishi no Kon part 2 rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Part 2 rear"
     }
    ]
   },
@@ -217,11 +334,20 @@
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Sai",
    "videos": [
     {
-     "id": "aYrVpozV59M",
-     "title": "Chibanna no Sai",
-     "channel": "Northern Karate Markham",
-     "source": "found",
-     "confidence": "confirmed"
+     "id": "pIRxO0VB4wE",
+     "title": "Chibana no Sai front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Front"
+    },
+    {
+     "id": "B6D6zKRHsDg",
+     "title": "Chibana no Sai rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
     }
    ]
   },
@@ -238,11 +364,20 @@
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Tonfa",
    "videos": [
     {
-     "id": "kCnSSDoL0s4",
-     "title": "Tokuyama no Tonfa",
-     "channel": "Northern Karate Markham",
-     "source": "found",
-     "confidence": "confirmed"
+     "id": "nqjsHigRmTE",
+     "title": "Tokuyama no Tonfa front view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Front"
+    },
+    {
+     "id": "ea_KKCCLg1k",
+     "title": "Tokuyama no Tonfa rear view",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed",
+     "label": "Rear"
     }
    ]
   },
@@ -259,12 +394,11 @@
    "about": "https://en.wikipedia.org/wiki/Sanchin",
    "videos": [
     {
-     "id": "gIzkP51BXo8",
-     "title": "Sanchin (3 battles)",
-     "channel": "Northern Karate Aurora",
-     "source": "found",
-     "confidence": "confirmed",
-     "quality": "1080p"
+     "id": "2UWlbCWNAL8",
+     "title": "Sanchin",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
     }
    ]
   },
@@ -281,12 +415,11 @@
    "about": "https://en.wikipedia.org/wiki/Wansh%C5%AB",
    "videos": [
     {
-     "id": "Pq8xJp1U2i4",
-     "title": "Wansu Dai",
-     "channel": "Northern Karate Markham",
-     "source": "found",
-     "confidence": "confirmed",
-     "quality": "1080p"
+     "id": "WwEKvEN3XBU",
+     "title": "Wansudai",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
     }
    ]
   },
@@ -303,21 +436,11 @@
    "about": "https://en.wikipedia.org/wiki/Seiunchin",
    "videos": [
     {
-     "id": "gYz-NK6sPgc",
+     "id": "4FvLV0Zh4qI",
      "title": "Seiunchin",
-     "channel": "Northern Karate Markham",
-     "source": "found",
-     "confidence": "confirmed",
-     "quality": "1080p",
-     "label": "Video 1"
-    },
-    {
-     "id": "U6sN3XBlFeQ",
-     "title": "Sei-un-chin, September 2026",
-     "channel": "NKS YouTube",
-     "source": "found",
-     "confidence": "confirmed",
-     "label": "Sept 2026"
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
     }
    ]
   },
@@ -334,10 +457,10 @@
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#B%C5%8D",
    "videos": [
     {
-     "id": "qPpI7SVJNuo",
-     "title": "Northern Karate Schools - Tsukengawa and Ufugusuku bo",
-     "channel": "Cezar Borkowski (NKS founder)",
-     "source": "found",
+     "id": "U6L92ZSqZ3U",
+     "title": "Tsukengawa no Kon",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -355,10 +478,10 @@
    "about": "https://en.wikipedia.org/wiki/Matayoshi_Kobudo#Weapons_and_kata",
    "videos": [
     {
-     "id": "bGQh85ISlHw",
-     "title": "Matayoshi No Sai Dai Ichi",
-     "channel": "Kobudo Matayoshi",
-     "source": "review",
+     "id": "YMsMPZzsxjQ",
+     "title": "Matayoshi no Sai",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -376,12 +499,11 @@
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Tonfa",
    "videos": [
     {
-     "id": "UOTQL4nLBHk",
+     "id": "3dcgMVnQqYQ",
      "title": "Yaragawa no Tonfa",
-     "channel": "Northern Karate Markham",
-     "source": "found",
-     "confidence": "confirmed",
-     "quality": "1080p"
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
     }
    ]
   },
@@ -398,10 +520,10 @@
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Eku",
    "videos": [
     {
-     "id": "WzHdIiLc7rQ",
-     "title": "Goeku no eku",
-     "channel": "Cezar Borkowski (NKS founder)",
-     "source": "found",
+     "id": "AG2r8vzhpns",
+     "title": "Goeku no Eku",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -417,7 +539,15 @@
    "style": "Shotokan",
    "weapon": "",
    "about": "https://en.wikipedia.org/wiki/Nij%C5%ABshiho",
-   "videos": []
+   "videos": [
+    {
+     "id": "7pGK-8FCkfc",
+     "title": "Nijushi",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
+    }
+   ]
   },
   {
    "id": "core-19",
@@ -432,10 +562,10 @@
    "about": "https://web.archive.org/web/20240424065646/https://ryukyu-bugei.com/?p=9394",
    "videos": [
     {
-     "id": "7J-7XZcH71E",
+     "id": "7QFT9EItFGk",
      "title": "Seipai",
-     "channel": "Northern Karate Markham",
-     "source": "found",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -453,13 +583,11 @@
    "about": "https://en.wikipedia.org/wiki/R%C5%8Dhai",
    "videos": [
     {
-     "id": "439721740627224",
-     "title": "Ro-hai (Facebook)",
-     "channel": "Facebook video from Hart",
-     "source": "hart",
-     "confidence": "confirmed",
-     "host": "facebook",
-     "url": "https://www.facebook.com/watch/?v=439721740627224"
+     "id": "E13lL5d6P0s",
+     "title": "Rohai",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
     }
    ]
   },
@@ -476,10 +604,10 @@
    "about": "https://web.archive.org/web/20240225015907/https://ryukyu-bugei.com/?p=3954",
    "videos": [
     {
-     "id": "qPpI7SVJNuo",
-     "title": "Northern Karate Schools - Tsukengawa and Ufugusuku bo",
-     "channel": "Cezar Borkowski (NKS founder)",
-     "source": "found",
+     "id": "EhzmMoFeZcc",
+     "title": "Ufugusuku",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -497,10 +625,10 @@
    "about": "https://en.wikipedia.org/wiki/Chatan_Yara",
    "videos": [
     {
-     "id": "9zRzOEMnSrs",
-     "title": "Akamine Hiroshi Sensei Chatan Yara no Sai",
-     "channel": "Tim Jurgens",
-     "source": "review",
+     "id": "Xvdi1cgfY64",
+     "title": "Chatanyara no Sai",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -516,7 +644,15 @@
    "style": "Kobudo",
    "weapon": "Tekko - 1",
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Tekko",
-   "videos": []
+   "videos": [
+    {
+     "id": "BdER9_jnjkc",
+     "title": "Maezato no Tekko",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
+    }
+   ]
   },
   {
    "id": "core-24",
@@ -529,7 +665,15 @@
    "style": "Kobudo",
    "weapon": "Nunchaku - 1",
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Nunchaku",
-   "videos": []
+   "videos": [
+    {
+     "id": "ycXvsynyz-Y",
+     "title": "Uchinan Nunchaku",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
+    }
+   ]
   },
   {
    "id": "core-25",
@@ -544,13 +688,11 @@
    "about": "https://en.wikipedia.org/wiki/Goj%C5%ABshiho",
    "videos": [
     {
-     "id": "224612021775391",
-     "title": "Unsu, Gojushiho and Wankan (Midtown)",
-     "channel": "Northern Karate Schools Midtown (Facebook)",
-     "source": "nks-facebook",
-     "confidence": "confirmed",
-     "host": "facebook",
-     "url": "https://www.facebook.com/watch/?v=224612021775391"
+     "id": "Ltp6EepsisE",
+     "title": "Gojushi",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
     }
    ]
   },
@@ -565,7 +707,15 @@
    "style": "Goju-ryu",
    "weapon": "",
    "about": "https://www.gkrkarate.com/about-gkr/brown-belt-1st-kyu/introduction-to-kata-sanseru/",
-   "videos": []
+   "videos": [
+    {
+     "id": "iIv5oqX4w_Y",
+     "title": "Sanseryu",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
+    }
+   ]
   },
   {
    "id": "core-27",
@@ -580,13 +730,11 @@
    "about": "https://en.wikipedia.org/wiki/Uns%C5%AB",
    "videos": [
     {
-     "id": "224612021775391",
-     "title": "Unsu, Gojushiho and Wankan (Midtown)",
-     "channel": "Northern Karate Schools Midtown (Facebook)",
-     "source": "nks-facebook",
-     "confidence": "confirmed",
-     "host": "facebook",
-     "url": "https://www.facebook.com/watch/?v=224612021775391"
+     "id": "vmjdrfKobJc",
+     "title": "Unsu",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
     }
    ]
   },
@@ -603,19 +751,11 @@
    "about": "https://web.archive.org/web/20240224203840/https://ryukyu-bugei.com/?p=9839",
    "videos": [
     {
-     "id": "Pq8xJp1U2i4",
-     "title": "Sakugawa no Kon Dai",
-     "channel": "",
-     "source": "hart",
+     "id": "7fiaojm17lg",
+     "title": "Sakugawa no Kon",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
-    },
-    {
-     "id": "DaobdHqM29w",
-     "title": "Sakugawa no Kon Dai (Hart's upload)",
-     "channel": "Harpo (unlisted upload from Hart's Drive)",
-     "source": "hart",
-     "confidence": "confirmed",
-     "label": "Hart's upload"
     }
    ]
   },
@@ -630,7 +770,15 @@
    "style": "Kobudo",
    "weapon": "Kama - 1",
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Kama",
-   "videos": []
+   "videos": [
+    {
+     "id": "_R-2BqwJCw0",
+     "title": "Kanigawa no Kama",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
+    }
+   ]
   },
   {
    "id": "core-30",
@@ -645,10 +793,10 @@
    "about": "https://selfdefensekarate.org/index.php/Hamahiga_no_Tonfa",
    "videos": [
     {
-     "id": "62m2BIACVGs",
+     "id": "xLEFmpLrSEE",
      "title": "Hamahiga no Tonfa",
-     "channel": "Northern Karate Markham",
-     "source": "found",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -666,10 +814,10 @@
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Eku",
    "videos": [
     {
-     "id": "CimkzSTZNe4",
-     "title": "Linked in the spreadsheet",
-     "channel": "",
-     "source": "sheet",
+     "id": "g-G0Sr046wA",
+     "title": "Tsukenakachu no Eku",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -706,7 +854,15 @@
    "style": "Shotokan",
    "weapon": "",
    "about": "https://en.wikipedia.org/wiki/S%C5%8Dchin",
-   "videos": []
+   "videos": [
+    {
+     "id": "_Qi1Xe0fOxM",
+     "title": "Sochin",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
+    }
+   ]
   },
   {
    "id": "core-34",
@@ -721,10 +877,10 @@
    "about": "https://www.gkrkarate.com/about-gkr/black-belt-1st-dan/introduction-to-kururunfa/",
    "videos": [
     {
-     "id": "lcVvwK-W1ts",
-     "title": "Kururunfa (Hart's upload)",
-     "channel": "Harpo (unlisted upload from Hart's Drive)",
-     "source": "hart",
+     "id": "C8Vz7MG3UJ8",
+     "title": "Kururunfa",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -742,13 +898,11 @@
    "about": "https://en.wikipedia.org/wiki/Wankan",
    "videos": [
     {
-     "id": "224612021775391",
-     "title": "Unsu, Gojushiho and Wankan (Midtown)",
-     "channel": "Northern Karate Schools Midtown (Facebook)",
-     "source": "nks-facebook",
-     "confidence": "confirmed",
-     "host": "facebook",
-     "url": "https://www.facebook.com/watch/?v=224612021775391"
+     "id": "KKyvSMNX4js",
+     "title": "Wankan",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
     }
    ]
   },
@@ -765,10 +919,10 @@
    "about": "https://www.thekaratepage.com/sueyoshi-no-kon-soeishi-no-kon-and-shiishi-no-kon",
    "videos": [
     {
-     "id": "aREsqpwZGrw",
-     "title": "Shishi no Kun",
-     "channel": "Northern Karate Markham",
-     "source": "found",
+     "id": "Ry2VgL9OGQc",
+     "title": "Shishi no Kon",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -786,10 +940,10 @@
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Nunti_Bo",
    "videos": [
     {
-     "id": "gX7jUjSuH-M",
-     "title": "Chicken Bo",
-     "channel": "Northern Karate Markham",
-     "source": "found",
+     "id": "MQ77AjVGpxI",
+     "title": "Chikin no Nuntibo",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -807,10 +961,10 @@
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Kama",
    "videos": [
     {
-     "id": "-y7fJPUH4cQ",
-     "title": "Kanagusuku nu kama (Kinjo kama)",
-     "channel": "Cezar Borkowski (NKS founder)",
-     "source": "found",
+     "id": "FMQWOpD5pBM",
+     "title": "Kanagusuku no Kama",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -828,10 +982,10 @@
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Tinbe-rochin",
    "videos": [
     {
-     "id": "M8m_a8qu-NE",
-     "title": "Kanigawa no Tinbe",
-     "channel": "Northern Karate Markham",
-     "source": "found",
+     "id": "HVVGuDPtTZE",
+     "title": "Kanigawa no Tinbei",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -849,10 +1003,10 @@
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Eku",
    "videos": [
     {
-     "id": "P2niGL3ojLU",
-     "title": "Tsunakake no eku (Chikinsunakachi)",
-     "channel": "Cezar Borkowski (NKS founder)",
-     "source": "found",
+     "id": "jTU4PDyEmcQ",
+     "title": "Chikin Sunakake no Eku",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -870,13 +1024,11 @@
    "about": "https://worldbudokan.com/worlbudokanhome/articles-2/suparinpei/",
    "videos": [
     {
-     "id": "668922163936936",
-     "title": "Suparinpei, Nipai and Hakutsuru (Markham)",
-     "channel": "Northern Karate Markham (Facebook)",
-     "source": "nks-facebook",
-     "confidence": "confirmed",
-     "host": "facebook",
-     "url": "https://www.facebook.com/watch/?v=668922163936936"
+     "id": "YMXal3lRcgQ",
+     "title": "Superunpei",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
     }
    ]
   },
@@ -935,7 +1087,15 @@
    "style": "Kobudo",
    "weapon": "Bo",
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#B%C5%8D",
-   "videos": []
+   "videos": [
+    {
+     "id": "kSQI7Qv6cPU",
+     "title": "Chinenshikiyanaka no Kon",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
+    }
+   ]
   },
   {
    "id": "opt-5",
@@ -1336,10 +1496,10 @@
    "about": "https://en.wikipedia.org/wiki/Matayoshi_Kobudo#Weapons_and_kata",
    "videos": [
     {
-     "id": "bGQh85ISlHw",
-     "title": "Matayoshi No Sai Dai Ichi",
-     "channel": "Kobudo Matayoshi",
-     "source": "review",
+     "id": "YMsMPZzsxjQ",
+     "title": "Matayoshi no Sai",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
      "confidence": "confirmed"
     }
    ]
@@ -1477,7 +1637,15 @@
    "style": "Kobudo",
    "weapon": "Kama",
    "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Kama",
-   "videos": []
+   "videos": [
+    {
+     "id": "_R-2BqwJCw0",
+     "title": "Kanigawa no Kama",
+     "channel": "Northern Karate Thornhill",
+     "source": "nks-thornhill",
+     "confidence": "confirmed"
+    }
+   ]
   },
   {
    "id": "opt-39",
