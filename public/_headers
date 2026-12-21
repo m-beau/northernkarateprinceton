@@ -1,3 +1,4 @@
-# Keep the kata curriculum app out of search results until it sits behind the student sign-in.
+# The members' curriculum stays out of search results. (The sign-in gate in
+# functions/kata/_middleware.js sets this header too.)
 /kata/*
   X-Robots-Tag: noindex

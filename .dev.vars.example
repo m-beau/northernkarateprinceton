@@ -1,0 +1,13 @@
+# Settings for running the site on your own computer (`npm run dev:wrangler`).
+# Copy this file to .dev.vars. Never commit .dev.vars.
+
+# Print the sign-in emails in the terminal instead of sending them.
+EMAIL_MODE=log
+
+# The administrator's address. Sign in with it locally to reach /kata/admin.
+ADMIN_EMAIL=sensei@dojo.test
+
+# The spam check. These are Cloudflare's public test keys, which always pass. The real keys
+# only work on the real website, so on your computer these take their place.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

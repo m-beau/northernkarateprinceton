@@ -1,56 +1,31 @@
 (function () {
   // Belt order (Hart, Dec 18): white, yellow, orange, green, blue, blue advanced, purple, purple advanced,
   // brown, brown advanced, then Shodan and the dan ranks. "stripes" is the black tab on an advanced belt.
+  // "romaji" is how the kanji is read aloud; it shows in red under the kanji.
   const STAGES = [
-    { key: "White", kanji: "白帯", short: "White belt", sub: "Kyu grade", belt: "#f4f4f1", kyu: true },
-    { key: "Yellow", kanji: "黄帯", short: "Yellow belt", sub: "Kyu grade", belt: "#f2c419", kyu: true },
-    { key: "Orange", kanji: "橙帯", short: "Orange belt", sub: "Kyu grade", belt: "#ef7d1a", kyu: true },
-    { key: "Green", kanji: "緑帯", short: "Green belt", sub: "Kyu grade", belt: "#2f9e4f", kyu: true },
-    { key: "Blue", kanji: "青帯", short: "Blue belt", sub: "Kyu grade", belt: "#2563c9", kyu: true },
-    { key: "Blue advanced", kanji: "青上級", short: "Blue advanced", sub: "Kyu grade", belt: "#2563c9", stripes: 1, kyu: true },
-    { key: "Purple", kanji: "紫帯", short: "Purple belt", sub: "Kyu grade", belt: "#6d3fa6", kyu: true },
-    { key: "Purple advanced", kanji: "紫上級", short: "Purple advanced", sub: "Kyu grade", belt: "#6d3fa6", stripes: 1, kyu: true },
-    { key: "Brown", kanji: "茶帯", short: "Brown belt", sub: "Kyu grade", belt: "#6b4123", kyu: true },
-    { key: "Brown advanced", kanji: "茶上級", short: "Brown advanced", sub: "Kyu grade", belt: "#6b4123", stripes: 1, kyu: true },
-    { key: "Shodan (1st)", kanji: "初段", short: "Shodan", sub: "1st Dan · black belt", belt: "#141414", stripes: 1, gold: true },
-    { key: "Nidan (2nd)", kanji: "二段", short: "Nidan", sub: "2nd Dan", belt: "#141414", stripes: 2, gold: true },
-    { key: "Sandan (3rd)", kanji: "三段", short: "Sandan", sub: "3rd Dan", belt: "#141414", stripes: 3, gold: true },
-    { key: "Yondan (4th)", kanji: "四段", short: "Yondan", sub: "4th Dan", belt: "#141414", stripes: 4, gold: true },
-    { key: "Godan (5th)", kanji: "五段", short: "Godan", sub: "5th Dan", belt: "url(#godan)", redBlack: true }, // Hart: red and black blocks all the way round, starting with a red tip
-    { key: "6th", kanji: "六段", short: "Rokudan", sub: "6th Dan", belt: "url(#kohaku)", kohaku: true },
-    { key: "Optional", kanji: "選択", short: "Optional", sub: "Optional study", side: true },
-    { key: "SelfDefence", kanji: "護身", short: "Self-defence", sub: "Goshin-jutsu", side: true },
+    { key: "White", kanji: "白帯", romaji: "shiro obi", short: "White belt", sub: "Kyu grade", belt: "#f4f4f1", kyu: true },
+    { key: "Yellow", kanji: "黄帯", romaji: "ki obi", short: "Yellow belt", sub: "Kyu grade", belt: "#f2c419", kyu: true },
+    { key: "Orange", kanji: "橙帯", romaji: "daidai obi", short: "Orange belt", sub: "Kyu grade", belt: "#ef7d1a", kyu: true },
+    { key: "Green", kanji: "緑帯", romaji: "midori obi", short: "Green belt", sub: "Kyu grade", belt: "#2f9e4f", kyu: true },
+    { key: "Blue", kanji: "青帯", romaji: "ao obi", short: "Blue belt", sub: "Kyu grade", belt: "#2563c9", kyu: true },
+    { key: "Blue advanced", kanji: "青上級", romaji: "ao jokyu", short: "Blue advanced", sub: "Kyu grade", belt: "#2563c9", stripes: 1, kyu: true },
+    { key: "Purple", kanji: "紫帯", romaji: "murasaki obi", short: "Purple belt", sub: "Kyu grade", belt: "#6d3fa6", kyu: true },
+    { key: "Purple advanced", kanji: "紫上級", romaji: "murasaki jokyu", short: "Purple advanced", sub: "Kyu grade", belt: "#6d3fa6", stripes: 1, kyu: true },
+    { key: "Brown", kanji: "茶帯", romaji: "cha obi", short: "Brown belt", sub: "Kyu grade", belt: "#6b4123", kyu: true },
+    { key: "Brown advanced", kanji: "茶上級", romaji: "cha jokyu", short: "Brown advanced", sub: "Kyu grade", belt: "#6b4123", stripes: 1, kyu: true },
+    { key: "Shodan (1st)", kanji: "初段", romaji: "shodan", short: "Shodan", sub: "1st Dan · black belt", belt: "#141414", stripes: 1, gold: true },
+    { key: "Nidan (2nd)", kanji: "二段", romaji: "nidan", short: "Nidan", sub: "2nd Dan", belt: "#141414", stripes: 2, gold: true },
+    { key: "Sandan (3rd)", kanji: "三段", romaji: "sandan", short: "Sandan", sub: "3rd Dan", belt: "#141414", stripes: 3, gold: true },
+    { key: "Yondan (4th)", kanji: "四段", romaji: "yondan", short: "Yondan", sub: "4th Dan", belt: "#141414", stripes: 4, gold: true },
+    { key: "Godan (5th)", kanji: "五段", romaji: "godan", short: "Godan", sub: "5th Dan", belt: "url(#godan)", redBlack: true }, // Hart: red and black blocks all the way round, starting with a red tip
+    { key: "6th", kanji: "六段", romaji: "rokudan", short: "Rokudan", sub: "6th Dan", belt: "url(#kohaku)", kohaku: true },
+    { key: "Optional", kanji: "選択", romaji: "sentaku", short: "Optional", sub: "Optional study", side: true },
+    { key: "SelfDefence", kanji: "護身", romaji: "goshin", short: "Self-defense", sub: "Goshin-jutsu", side: true },
   ];
   // The mountain reads the belt ledges from here, so the page and the climb always match.
   window.CLIMB_LEVELS = STAGES.filter((s) => !s.side);
 
-  // The sheet lists the five Heian kata in one row under Shodan. Each gets its own belt section,
-  // as in the Northern Karate student guide (Hart picked it, Dec 18).
-  const HEIAN_BELT = { Shodan: "White", Nidan: "Yellow", Sandan: "Orange", Yondan: "Green", Godan: "Blue" };
-  function splitHeian(d) {
-    const left = d.forms.find((f) => /^Heian .*\(Hidari\)/.test(f.name));
-    const right = d.forms.find((f) => /^Heian .*\(Migi\)/.test(f.name));
-    if (!left) return;
-    const parts = Object.keys(HEIAN_BELT);
-    const made = parts.map((p, n) => ({
-      ...left,
-      id: left.id + "-" + p.toLowerCase(),
-      rank: HEIAN_BELT[p],
-      name: "Heian " + p,
-      meaning: "Peaceful Mind, level " + (n + 1),
-      notes: left.notes,
-      videos: left.videos.filter((v) => v.label === p || new RegExp("Heian " + p, "i").test(v.title || "")),
-    }));
-    d.forms = d.forms.filter((f) => f !== left && f !== right);
-    d.forms.unshift(...made);
-  }
-
-  // The sheet puts the rest of the coloured-belt kata under Shodan too. The Northern Karate student guide
-  // gives each one its own belt, so they move there. Shodan then reviews them all.
-  const GUIDE_BELT = { "Bas-sai Dai": "Blue advanced", "Ji-on": "Purple", "Em-pi": "Purple advanced", "Kan-ku Dai": "Brown", "Chi-bana no Sai": "Brown", "Kan-ku Sho": "Brown advanced", "To-ku-yama no Tonfa": "Brown advanced", "Sui-shi no Kon": "Brown advanced" };
-  function placeByGuide(d) {
-    d.forms.forEach((f) => { if (f.rank === "Shodan (1st)" && GUIDE_BELT[f.name]) f.rank = GUIDE_BELT[f.name]; });
-  }
+  // forms.js (loaded first) places each kata under its belt: window.KATA_PREP.
   // Also from the student guide: the weapon basics and drills that go with each belt. The sheet has no rows for them.
   const BELT_EXTRA = {
     "Blue": ["Bo kihon-waza (bo basics)"],
@@ -117,13 +92,31 @@
       `<p class="src">${esc([...new Set(f.videos.map((v) => v.channel).filter(Boolean))].join(" · ") || "Video linked in the spreadsheet")}</p>`;
   }
 
+  // Each kata links to a page about it (f.about in curriculum.json): its Wikipedia article when there
+  // is one, shown as a small globe with a W; otherwise another page on its origins, shown with an "i".
+  function aboutLink(f) {
+    if (!f.about) return "";
+    const host = (f.about.match(/^https?:\/\/([^/]+)/) || [])[1] || "";
+    const wiki = /(^|\.)wikipedia\.org$/.test(host);
+    const where = wiki ? "Wikipedia" : host.replace(/^www\./, "").replace(/^web\.archive\.org$/, "the Internet Archive");
+    const label = `About ${f.name}, on ${where}`;
+    return `<a class="wiki${wiki ? "" : " other"}" href="${esc(f.about)}" target="_blank" rel="noopener" title="${esc(label)}" aria-label="${esc(label)}"><span aria-hidden="true">${wiki ? "W" : "i"}</span></a>`;
+  }
+  // "Peaceful Mind, level 2 | Shotokan", then the link about the kata.
+  function meaningLine(f) {
+    // The bar sits inside the upright style span: in the italic meaning it would lean like a slash.
+    const text = esc(f.meaning) + (f.style ? `<span class="style">${f.meaning ? " | " : ""}${esc(f.style)}</span>` : "");
+    const link = aboutLink(f);
+    return text || link ? `<p class="meaning">${text}${link}</p>` : "";
+  }
+
   function formCard(f) {
-    const tags = [f.category, f.style !== "Kobudo" ? f.style : "", f.weapon].filter(Boolean);
+    const tags = [f.category, f.weapon].filter(Boolean);
     return `<article class="card ${f.videos.length ? "" : "missing"}" data-form="${esc(f.id)}">
       ${videoBlock(f)}
       <div class="body">
         <h3>${esc(f.name)}</h3>
-        ${f.meaning ? `<p class="meaning">${esc(f.meaning)}</p>` : ""}
+        ${meaningLine(f)}
         ${f.notes ? `<p class="notes">${esc(f.notes)}</p>` : ""}
         <div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
         <div class="practice-row" data-form="${esc(f.id)}"></div>
@@ -133,14 +126,14 @@
 
   // Optional forms: small tiles with no video preview. A tile with a video plays it on tap.
   function optTile(f) {
-    const v = f.videos[0], sub = [f.meaning, f.weapon].filter(Boolean).join(" · ");
+    const v = f.videos[0], sub = [[f.meaning, f.style].filter(Boolean).join(" | "), f.weapon].filter(Boolean).join(" · ");
     const inner = `<span class="opt-text"><strong>${esc(f.name)}</strong>${sub ? `<span>${esc(sub)}</span>` : ""}</span>`;
     return v
       ? `<li><button type="button" class="opt-tile sd-play" data-vid="${esc(v.id)}"${v.host ? ` data-host="${esc(v.host)}" data-url="${esc(v.url || "")}"` : ""} data-cap="${esc(f.name)}" aria-label="Play ${esc(f.name)}">${inner}<span class="sd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span></button></li>`
       : `<li><div class="opt-tile nov">${inner}<span class="opt-none">No video yet</span></div></li>`;
   }
 
-  // Self-defence drills shown inside each belt section, as Hart set them out: [first, last] drill numbers per video.
+  // Self-defense drills shown inside each belt section, as Hart set them out: [first, last] drill numbers per video.
   // Every belt from blue on keeps all of Basic; brown and every belt after it keep all of Intermediate.
   const SD_ALL = [1, 10];
   const SD_BELT = {
@@ -159,7 +152,7 @@
 
   function beltDrills(key) {
     const r = sdRanges(key);
-    if (!r || state.needs || (state.cat !== "All" && state.cat !== "Self-defence")) return { html: "", n: 0 };
+    if (!r || state.needs || (state.cat !== "All" && state.cat !== "Self-defense")) return { html: "", n: 0 };
     const d = state.data, q = state.q.toLowerCase().replace(/-/g, "");
     let html = "", n = 0;
     for (const g of ["Basic", "Intermediate"]) {
@@ -173,8 +166,8 @@
       // A full set already learned at an earlier belt shows as a compact review row; drills new to this belt get a full row each.
       const review = a === 1 && b === 10 && !q && FIRST_ALL[g] !== key;
       html += review
-        ? `<div class="sd-belt review-set"><h4 class="sub">${esc(g)} self-defence <small>all 10, for review</small></h4><ol class="sd-chips">${rows.map((x) => `<li><button type="button" class="sd-play sd-chip" ${play(x)} title="${esc(x.name)}: ${esc(x.sequence)}" aria-label="Play ${esc(x.name)}">#${esc((x.name.match(/#(\d+)/) || [])[1] || "")}</button></li>`).join("")}</ol></div>`
-        : `<div class="sd-belt"><h4 class="sub">${esc(g)} self-defence <small>${a === b ? `#${a}` : a === 1 && b === 10 ? "all 10" : `#${a} to #${b}`}</small></h4><ol class="sd-drills">${rows.map((x) => `<li><button type="button" class="sd-tile" ${play(x)} aria-label="Play ${esc(x.name)}: ${esc(x.sequence)}"><span class="sd-text"><strong>${esc(x.name)}</strong><span>${esc(x.sequence)}</span></span><span class="sd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span></button></li>`).join("")}</ol></div>`;
+        ? `<div class="sd-belt review-set"><h4 class="sub">${esc(g)} self-defense <small>all 10, for review</small></h4><ol class="sd-chips">${rows.map((x) => `<li><button type="button" class="sd-play sd-chip" ${play(x)} title="${esc(x.name)}: ${esc(x.sequence)}" aria-label="Play ${esc(x.name)}">#${esc((x.name.match(/#(\d+)/) || [])[1] || "")}</button></li>`).join("")}</ol></div>`
+        : `<div class="sd-belt"><h4 class="sub">${esc(g)} self-defense <small>${a === b ? `#${a}` : a === 1 && b === 10 ? "all 10" : `#${a} to #${b}`}</small></h4><ol class="sd-drills">${rows.map((x) => `<li><button type="button" class="sd-tile" ${play(x)} aria-label="Play ${esc(x.name)}: ${esc(x.sequence)}"><span class="sd-text"><strong>${esc(x.name)}</strong><span>${esc(x.sequence)}</span></span><span class="sd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span></button></li>`).join("")}</ol></div>`;
     }
     return { html, n };
   }
@@ -183,7 +176,7 @@
     const d = state.data;
     const q = state.q.toLowerCase().replace(/-/g, "");
     const rows = d.selfDefence.filter((s) => !q || [s.group, s.name, s.sequence].join(" ").toLowerCase().replace(/-/g, "").includes(q));
-    if (state.cat !== "All" && state.cat !== "Self-defence") return "";
+    if (state.cat !== "All" && state.cat !== "Self-defense") return "";
     if (state.needs) return "";
     if (!rows.length) return "";
     const groups = [...new Set(rows.map((r) => r.group))];
@@ -241,7 +234,7 @@
       nav.push(`<a href="#${id}" data-key="${esc(s.key)}">${s.belt ? `<span class="nav-belt" aria-hidden="true">${beltKnot(s)}</span>` : ""}${esc(s.short)}</a>`);
       html += `<section class="stage" id="${id}" data-key="${esc(s.key)}">
         <header class="stage-head">
-          <div class="kanji" aria-hidden="true">${[...s.kanji].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join("")}</div>
+          <div class="kanji-wrap"><div class="kanji" aria-hidden="true">${[...s.kanji].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join("")}</div><p class="romaji" lang="ja-Latn">${esc(s.romaji)}</p></div>
           <div>${s.belt ? `<div class="belt-knot-wrap">${beltKnot(s)}</div>` : ""}<p class="eyebrow">${s.belt ? `<span class="belt-chip${s.key === "White" ? " white" : ""}${s.kyu && s.stripes ? " adv" : ""}" style="background:${s.kohaku ? "repeating-linear-gradient(90deg,#c8102e 0 8px,#fff 8px 16px)" : s.redBlack ? "repeating-linear-gradient(90deg,#c8102e 0 6px,#141414 6px 12px)" : s.belt}">${s.kyu ? "" : "<i></i>".repeat(s.stripes || 0)}</span>` : ""}${esc(s.sub)}${TITLES[s.key] ? ` · <span class="rank-title">${esc(TITLES[s.key])}</span>` : ""}</p><h2>${esc(s.short)}</h2>${s.key !== "SelfDefence" ? `<p class="belt-progress" data-belt="${esc(s.key)}"></p>` : ""}</div>
         </header>
         <aside class="good"><h4>What good looks like</h4><ul>${(GOOD[s.key] || []).map((g) => `<li>${esc(g)}</li>`).join("")}</ul></aside>
@@ -385,7 +378,9 @@
   function splitTitle() {
     const h = $("#brandTitle");
     h.setAttribute("aria-label", h.textContent);
-    h.innerHTML = [...h.textContent].map((ch, i) => `<span class="ch" style="--i:${i}">${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("");
+    // Letters are grouped by word, so a long title can still wrap between words on a phone.
+    let i = 0;
+    h.innerHTML = h.textContent.trim().split(/\s+/).map((w) => `<span class="w">${[...w].map((ch) => `<span class="ch" style="--i:${i++}">${esc(ch)}</span>`).join("")}</span>`).join(" ");
   }
 
   function openPlayer(id, cap, start, end, host, url) {
@@ -405,7 +400,7 @@
     }
     // YouTube refuses to play (Error 153) when the embed request carries no referrer, so send this page's origin.
     const origin = location.origin && location.origin !== "null" ? `&origin=${encodeURIComponent(location.origin)}` : "";
-    // A self-defence drill starts (and stops) at its own part of the video.
+    // A self-defense drill starts (and stops) at its own part of the video.
     const span = (start ? `&start=${Math.floor(start)}` : "") + (end ? `&end=${Math.ceil(end)}` : "");
     $("#frame").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${span}${origin}" id="ytFrame" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(cap)}"></iframe>`;
     $("#playerCaption").innerHTML = `${esc(cap)} · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}${start ? `&t=${Math.floor(start)}s` : ""}" target="_blank" rel="noopener">Open on YouTube</a>`;
@@ -439,14 +434,13 @@
   $("#player").addEventListener("click", (e) => { if (e.target.id === "player") $("#player").close(); });
   $("#search").addEventListener("input", (e) => { state.q = e.target.value.trim(); render(); });
 
-  $("#catChips").innerHTML = ["All", "Kata", "Kobudo", "Self-defence"].map((c, i) => `<button type="button" data-cat="${c}" class="${i ? "" : "on"}" aria-pressed="${!i}">${c}</button>`).join("");
+  $("#catChips").innerHTML = ["All", "Kata", "Kobudo", "Self-defense"].map((c, i) => `<button type="button" data-cat="${c}" class="${i ? "" : "on"}" aria-pressed="${!i}">${c}</button>`).join("");
 
   splitTitle();
 
   const started = performance.now();
   fetch("data/curriculum.json").then((r) => r.json()).then((d) => {
-    splitHeian(d);
-    placeByGuide(d);
+    window.KATA_PREP(d);
     state.data = d;
     window.KATA_FORMS = d.forms;
     // Keep the logo up long enough to read, then lift it.

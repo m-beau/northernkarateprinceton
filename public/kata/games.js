@@ -1,228 +1,212 @@
-// Practice streaks, kata stamps (hanko) and the board-break moment.
-// Prototype: progress is kept in this browser (localStorage). In the full app it would be saved per
-// student behind the website's sign-in, and "Instructor view" would come from the instructor's account.
+// Practice: the five-count on each kata, the board that breaks on every fifth run, and the day streak.
+//
+// The database holds the one true copy (GET api/progress, POST api/practice). This browser keeps a
+// copy only so the page can draw at once; the database's answer replaces it as soon as it arrives.
+// A member's belt is set by the administrator. Logging runs never changes it.
 (function () {
-  const NEED = 5; // practice runs that earn a kata's stamp
-  // Sign-in hook: when the app sits behind the website's login, the host page can set
-  // window.NKS_USER = { id, name, role } before the scripts load. Progress is then kept per student.
+  const NEED = 5; // runs of one kata that break a board
   const USER = window.NKS_USER && window.NKS_USER.id ? window.NKS_USER : null;
-  const KEY = "kata-progress-v1" + (USER ? ":" + USER.id : "");
+  const CACHE = "kata-practice-v2:" + (USER ? USER.id : "none");
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const toSignIn = () => location.replace("/kata/signin");
 
-  // ---------- Saved progress ----------
-  const blank = () => ({ runs: {}, log: [], stamps: {}, days: [], bonus: [], mode: "daily", beltsDone: {}, instructor: false });
-  let P = blank();
-  let pendingUndo = null; // form id waiting on "Remove it / Keep it"
-  try { P = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
-  // The daily/weekly switch and Instructor view are gone for now: the streak counts by day, and sign-off and bonus days wait for instructor accounts.
-  P.mode = "daily"; P.instructor = false;
-  const save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
-    // auth.js sets this when a student is signed in, to copy progress to their account.
-    if (typeof window.NKS_SYNC === "function") { try { window.NKS_SYNC(P); } catch (e) {} }
-  };
-  // auth.js uses this to read progress and to load the merged copy from the student's account.
-  window.NKS_PROGRESS = {
-    key: KEY,
-    get: () => JSON.parse(JSON.stringify(P)),
-    replace(obj) {
-      P = Object.assign(blank(), obj || {}); P.mode = "daily"; P.instructor = false;
-      try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
-      if (typeof window.gamesPaint === "function") window.gamesPaint();
-    },
+  // ---------- The member's practice, as the database gives it ----------
+  //   belt: the belt the administrator set ("" if none yet)
+  //   totals: { kata: all-time runs }   days: { day: runs that day }   recent: { day: { kata: runs } }
+  const blank = () => ({ belt: "", totals: {}, days: {}, recent: {} });
+  let S = blank(), ready = false;
+  try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(CACHE) || "{}")); } catch (e) {}
+  // The member panel (auth.js) listens for "nks:practice" to redraw itself.
+  const changed = () => {
+    try { localStorage.setItem(CACHE, JSON.stringify(S)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("nks:practice"));
   };
 
-  // ---------- Dates and streaks ----------
+  let waiting = 0, resync = false; // saves on their way, and whether to read the database again after them
+  async function load() {
+    try {
+      const r = await fetch("api/progress", { cache: "no-store" });
+      if (r.status === 401) return toSignIn();
+      if (!r.ok) return;
+      const d = await r.json();
+      if (waiting) { resync = true; return; } // a run was logged meanwhile: read again once it is saved
+      S = Object.assign(blank(), d); ready = true;
+      changed(); paint();
+    } catch (e) {}
+  }
+  // Saves go to the database one at a time, in the order they were made.
+  let queue = Promise.resolve();
+  function send(body) {
+    waiting++;
+    queue = queue.then(async () => {
+      let ok = false;
+      try {
+        const r = await fetch("api/practice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true });
+        if (r.status === 401) return toSignIn();
+        ok = r.ok;
+      } catch (e) {}
+      waiting--;
+      // After a failed save or a run taken back, show what the database really holds.
+      if (!ok) { resync = true; note(body.delta > 0 ? "That run wasn't saved. Check your connection and try again." : "That couldn't be removed. Check your connection and try again."); }
+      else if (body.delta < 0) resync = true;
+      if (!waiting && resync) { resync = false; await load(); }
+    });
+  }
+
+  // ---------- Dates and the streak ----------
   const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-  const monday = (d) => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
-  const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); };
-  const covered = () => new Set([...P.days, ...P.bonus]);
-  const coveredWeeks = () => new Set([...covered()].map((s) => ymd(monday(parse(s)))));
-
+  // Days in a row with practice, ending today (or yesterday, if today isn't done yet).
   function streak() {
-    const now = new Date(); now.setHours(12, 0, 0, 0);
-    if (P.mode === "weekly") {
-      const W = coveredWeeks(); let w = monday(now); const thisWeek = W.has(ymd(w));
-      if (!thisWeek) w = addDays(w, -7);
-      let n = 0; while (W.has(ymd(w))) { n++; w = addDays(w, -7); }
-      return { n, todayDone: thisWeek, unit: "week" };
-    }
-    const C = covered(); let d = now; const todayDone = C.has(ymd(d));
+    let d = new Date(); d.setHours(12, 0, 0, 0);
+    const todayDone = !!S.days[ymd(d)];
     if (!todayDone) d = addDays(d, -1);
-    let n = 0; while (C.has(ymd(d))) { n++; d = addDays(d, -1); }
-    return { n, todayDone, unit: "day" };
-  }
-  // An instructor's bonus day fills the most recent missed day (or week) before today, so a gap stops breaking the streak.
-  function awardBonus() {
-    const now = new Date(); now.setHours(12, 0, 0, 0);
-    if (P.mode === "weekly") {
-      const W = coveredWeeks(); let w = addDays(monday(now), -7);
-      while (W.has(ymd(w))) w = addDays(w, -7);
-      P.bonus.push(ymd(w));
-    } else {
-      const C = covered(); let d = addDays(now, -1);
-      while (C.has(ymd(d))) d = addDays(d, -1);
-      P.bonus.push(ymd(d));
-    }
-    save(); paintBar(true);
+    let n = 0; while (S.days[ymd(d)]) { n++; d = addDays(d, -1); }
+    return { n, todayDone };
   }
 
   // ---------- The streak: a flame tile at the top of the page, counted by day ----------
   const flame = `<svg class="flame" viewBox="0 0 24 32" aria-hidden="true"><defs><radialGradient id="flG" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#ffe27a"/><stop offset=".45" stop-color="#ff8a1c"/><stop offset="1" stop-color="#d81b0f"/></radialGradient></defs><path class="fl-outer" d="M12 1c1 6 8 9 8 17a8 8 0 0 1-16 0c0-4 2-6 3-8 0 3 1 5 3 5-1-5 0-10 2-14z" fill="url(#flG)"/><path class="fl-inner" d="M12 15c.5 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1.5-4 .3 1.5 1 2 1.6 2-.4-2 0-4 .9-6z" fill="#fff3b0"/></svg>`;
   function paintBar(bump) {
     const s = streak();
-    const label = s.n ? `${s.n}-${s.unit} streak` : "No streak yet";
-    const hint = !s.n ? "Log a practice run to start one." : s.todayDone ? (s.unit === "day" ? "You've practised today." : "You've practised this week.") : (s.unit === "day" ? "Practise today to keep it going." : "Practise this week to keep it going.");
-    // The streak shows as a flame tile at the top of the page, with the count in the flame.
+    const label = s.n ? `${s.n}-day streak` : "No streak yet";
+    const hint = !s.n ? "Log a practice run to start one." : s.todayDone ? "You've practised today." : "Practise today to keep it going.";
     const tile = document.getElementById("streakTile");
     if (tile) {
       tile.className = `streak-tile ${s.n ? "lit" : ""} ${bump ? "bump" : ""}`;
       tile.title = `${label}. ${hint}`;
       tile.setAttribute("aria-label", `${label}. ${hint}`);
-      tile.innerHTML = `${flame}<span class="streak-n" aria-hidden="true">${s.n}</span><span class="streak-unit" aria-hidden="true">${s.unit === "week" ? "wk" : "day"}${s.n === 1 ? "" : "s"}</span>`;
+      tile.innerHTML = `${flame}<span class="streak-n" aria-hidden="true">${s.n}</span><span class="streak-unit" aria-hidden="true">day${s.n === 1 ? "" : "s"}</span>`;
     }
   }
 
-  // ---------- Cards: practice runs, sign-off and the stamp ----------
+  // ---------- Cards: the five-count, the all-time count and the stamp ----------
   const forms = () => window.KATA_FORMS || [];
   const formById = (id) => forms().find((f) => f.id === id);
+  const runsOf = (id) => S.totals[id] || 0;
   const stampSvg = (cls = "") => `<svg class="hanko ${cls}" viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#bbRough)" mask="url(#bbInk)" transform="rotate(-6 60 60)"><rect x="8" y="8" width="104" height="104" rx="16" fill="none" stroke="#c8102e" stroke-width="8"/><rect x="18" y="18" width="84" height="84" rx="9" fill="none" stroke="#c8102e" stroke-width="2.5"/><text x="60" y="82" text-anchor="middle" font-family="'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif" font-weight="800" font-size="62" fill="#c8102e">型</text></g></svg>`;
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
+  // The five pips count toward the next board and start again after each break. The all-time
+  // count beside them never resets. A kata is stamped once its first board is broken.
   function paintCard(row) {
-    const id = row.dataset.form, runs = P.runs[id] || 0, st = P.stamps[id];
+    const id = row.dataset.form, runs = runsOf(id), n = runs % NEED, boards = Math.floor(runs / NEED);
     const card = row.closest(".card");
-    const n = Math.min(runs, NEED);
     row.innerHTML = `
-      <div class="runs"><span class="pips" aria-hidden="true">${Array.from({ length: NEED }, (_, i) => `<i class="${i < n || st ? "on" : ""}"></i>`).join("")}</span>
-        <span class="runs-txt">${st ? (st.by === "instructor" ? "Stamped by instructor sign-off" : "Stamped") : `Practice runs ${runs} of ${NEED}`}</span>
+      <div class="runs"><span class="pips" aria-hidden="true">${Array.from({ length: NEED }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>
+        <span class="runs-txt">${n} of ${NEED}</span>
+        <span class="runs-all" title="Every run of this kata you have logged, and the boards they broke"><b>${runs}</b> all-time${boards ? ` · <b>${boards}</b> ${boards === 1 ? "board" : "boards"}` : ""}</span>
         ${runs ? `<button type="button" class="undo-run" data-act="undo" title="Remove the last practice run logged for this kata">Remove last run</button>` : ""}</div>
-      ${pendingUndo === id ? `<div class="undo-confirm" role="group" aria-label="Confirm removing the run"><span>This takes away the stamp for ${esc(formById(id)?.name || "this kata")}.</span><button type="button" class="undo-yes" data-act="undo-yes">Remove it</button><button type="button" class="undo-no" data-act="undo-no">Keep it</button></div>` : ""}
-      <div class="practice-btns"><button type="button" class="break-btn ${breakKind(id)} ${st ? "done" : ""}" data-act="run" aria-label="${st ? "Practise again" : `Log a practice run, ${runs} of ${NEED} done`}"><canvas class="break-cv" aria-hidden="true"></canvas><span class="break-label">${st ? "Practise again" : "Log a Practice Run"}</span></button>
-      ${P.instructor && !st ? `<button type="button" class="sign-off" data-act="sign">Sign off</button>` : ""}</div>`;
+      <div class="practice-btns"><button type="button" class="break-btn ${breakKind(id)}" data-act="run" aria-label="Log a practice run. ${n} of ${NEED} toward the next board, ${runs} all-time."><canvas class="break-cv" aria-hidden="true"></canvas><span class="break-label">Log a Practice Run</span></button></div>`;
     drawBreak(row);
     if (card) {
-      card.classList.toggle("stamped", !!st);
-      let seal = card.querySelector(":scope > .card-seal");
-      if (st && !seal) { card.insertAdjacentHTML("beforeend", `<div class="card-seal" title="Stamp earned">${stampSvg()}</div>`); }
-      if (!st && seal) seal.remove();
+      card.classList.toggle("stamped", runs >= NEED);
+      const seal = card.querySelector(":scope > .card-seal");
+      if (runs >= NEED && !seal) card.insertAdjacentHTML("beforeend", `<div class="card-seal" title="First board broken">${stampSvg()}</div>`);
+      if (runs < NEED && seal) seal.remove();
     }
   }
 
-  const kyuKeys = () => new Set((window.CLIMB_LEVELS || []).filter((L) => L.kyu).map((L) => L.key));
+  // The belts a member holds: every belt up to the one the administrator set.
+  const levels = () => window.CLIMB_LEVELS || [];
+  const kyuKeys = () => new Set(levels().filter((L) => L.kyu).map((L) => L.key));
+  const heldKeys = () => { const i = levels().findIndex((L) => L.key === S.belt); return i < 0 ? [] : levels().slice(0, i + 1).map((L) => L.key); };
   function beltProgress() {
-    document.querySelectorAll(".review-item").forEach((li) => li.classList.toggle("stamped", !!P.stamps[li.dataset.form]));
+    const held = heldKeys();
+    document.querySelectorAll(".review-item").forEach((li) => li.classList.toggle("stamped", runsOf(li.dataset.form) >= NEED));
     document.querySelectorAll(".belt-progress").forEach((p) => {
-      // Shodan has no forms of its own: it shows how many coloured-belt forms are stamped for the grading.
-      const K = kyuKeys();
-      const own = forms().filter((f) => f.rank === p.dataset.belt);
-      const list = own.length || p.dataset.belt !== "Shodan (1st)" ? own : forms().filter((f) => K.has(f.rank));
-      const got = list.filter((f) => P.stamps[f.id]).length;
-      p.innerHTML = list.length ? `<span class="bp-bar" role="img" aria-label="${got} of ${list.length} stamped"><i style="width:${(got / list.length) * 100}%"></i></span>${P.beltsDone[p.dataset.belt] ? ` <b class="bp-done">Belt complete</b>` : ""}` : "";
+      // The bar counts practice only: how many of this belt's kata have a first board broken.
+      // Shodan has no forms of its own: it counts the coloured-belt forms reviewed at the grading.
+      const K = kyuKeys(), key = p.dataset.belt;
+      const own = forms().filter((f) => f.rank === key);
+      const list = own.length || key !== "Shodan (1st)" ? own : forms().filter((f) => K.has(f.rank));
+      const got = list.filter((f) => runsOf(f.id) >= NEED).length;
+      const mark = key === S.belt ? ` <b class="bp-mine">Your belt</b>` : held.includes(key) ? ` <b class="bp-done">Earned</b>` : "";
+      p.innerHTML = (list.length ? `<span class="bp-bar" role="img" aria-label="${got} of ${list.length} kata practised ${NEED} times"><i style="width:${(got / list.length) * 100}%"></i></span>` : "") + mark;
     });
-    // A finished belt is marked in the top belt bar the same way as on the mountain: a gold check.
+    // Belts held are marked in the top belt bar the same way as on the mountain: a gold check.
     document.querySelectorAll("#stageNav a[data-key]").forEach((a) => {
-      const done = !!P.beltsDone[a.dataset.key];
+      const done = held.includes(a.dataset.key);
       a.classList.toggle("done", done);
+      a.classList.toggle("mine", a.dataset.key === S.belt);
       let c = a.querySelector(".nav-done");
       if (done && !c) { c = document.createElement("span"); c.className = "nav-done"; c.innerHTML = '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.2"/><path d="M4.8 8.2l2.1 2.2 4.3-4.7"/></svg>'; a.append(c); }
       if (!done && c) c.remove();
-      if (c) c.setAttribute("aria-label", "complete"), c.setAttribute("role", "img");
+      if (c) c.setAttribute("aria-label", a.dataset.key === S.belt ? "your belt" : "earned"), c.setAttribute("role", "img");
     });
-    if (window.climbEarned) window.climbEarned(Object.keys(P.beltsDone));
+    if (window.climbEarned) window.climbEarned(held);
   }
 
   function paint() { paintBar(); document.querySelectorAll(".practice-row").forEach(paintCard); beltProgress(); }
   window.gamesPaint = paint;
+  // For the member panel (auth.js).
+  window.NKS_PRACTICE = { NEED, get: () => S, streak, ready: () => ready, levels, forms };
 
+  let busy = false; // true while a board break plays
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".practice-row [data-act]");
     if (!b) return;
     const row = b.closest(".practice-row"), id = row.dataset.form, f = formById(id);
     if (!f) return;
+    // Taking a run back works even while the board break plays, so a stalled animation can't lock it.
+    if (b.dataset.act === "undo") return undoRun(f, row);
+    if (busy || b.dataset.act !== "run") return;
     const today = ymd(new Date());
-    // Taking a run back works even while the board-break plays, so a stalled animation can't lock it.
-    if (b.dataset.act === "undo") return undoRun(f, row, false);
-    if (b.dataset.act === "undo-yes") return undoRun(f, row, true);
-    if (b.dataset.act === "undo-no") { pendingUndo = null; paintCard(row); return row.querySelector(".undo-run")?.focus(); }
-    if (busy) return;
-    if (b.dataset.act === "run") {
-      P.runs[id] = (P.runs[id] || 0) + 1;
-      P.log.push({ f: id, d: today });
-      const firstToday = !P.days.includes(today);
-      if (firstToday) P.days.push(today);
-      const earn = !P.stamps[id] && P.runs[id] >= NEED;
-      if (earn) P.stamps[id] = { at: today, by: "runs" };
-      save();
-      const hit = hitPoint(b, e);
-      if (earn) { busy = true; return smash(row, hit, () => { busy = false; earned(f, row); }); }
-      paintCard(row); paintBar(firstToday);
-      strike(row, hit);
-      const pip = row.querySelectorAll(".pips i")[Math.min(P.runs[id], NEED) - 1];
-      if (pip && !reduce && !P.stamps[id]) { pip.classList.add("pop"); }
-      say(P.stamps[id] ? `Practice run logged for ${f.name}.` : `Practice run ${P.runs[id]} of ${NEED} logged for ${f.name}.`);
-    } else if (b.dataset.act === "sign") {
-      P.stamps[id] = { at: today, by: "instructor" };
-      save();
-      earned(f, row);
-    }
+    const total = (S.totals[id] = runsOf(id) + 1);
+    S.days[today] = (S.days[today] || 0) + 1;
+    (S.recent[today] = S.recent[today] || {})[id] = (S.recent[today][id] || 0) + 1;
+    const firstToday = S.days[today] === 1;
+    changed(); send({ form: id, delta: 1, day: today });
+    const hit = hitPoint(b, e);
+    // Every fifth run breaks the board, and the five-count starts again.
+    if (total % NEED === 0) { busy = true; return smash(row, hit, () => boardBroken(f, row, total, firstToday)); }
+    paintCard(row); paintBar(firstToday);
+    strike(row, hit);
+    const pip = row.querySelectorAll(".pips i")[(total % NEED) - 1];
+    if (pip && !reduce) pip.classList.add("pop");
+    say(`Practice run ${total % NEED} of ${NEED} logged for ${f.name}. ${total} all-time.`);
   });
 
-  // A run logged by mistake can be taken back. The streak loses that day if it was the only run logged that day.
-  // A stamp earned by runs goes if the count drops below the number needed, and the belt's "complete" mark goes with it.
-  // A stamp from an instructor's sign-off stays.
-  // The check before losing a stamp is shown in the card itself, not as a browser pop-up, because
-  // embedded pages (like the preview) often block pop-ups and the removal then silently did nothing.
-  function undoRun(f, row, sure) {
-    const id = f.id, st = P.stamps[id];
-    if (!P.runs[id]) return;
-    const losesStamp = st && st.by === "runs" && P.runs[id] - 1 < NEED;
-    if (losesStamp && !sure) {
-      pendingUndo = id; paintCard(row);
-      row.querySelector(".undo-yes")?.focus();
-      return say(`Removing this run takes away the stamp for ${f.name}. Choose Remove it or Keep it.`);
+  // A run logged by mistake can be taken back. It comes off the latest day that kata was logged,
+  // and the streak loses that day if it was the only run logged then.
+  function undoRun(f, row) {
+    const id = f.id;
+    if (!runsOf(id)) return;
+    if (--S.totals[id] <= 0) delete S.totals[id];
+    const day = Object.keys(S.recent).sort().reverse().find((d) => S.recent[d][id]);
+    if (day) {
+      if (--S.recent[day][id] <= 0) delete S.recent[day][id];
+      if (!Object.keys(S.recent[day]).length) delete S.recent[day];
+      if (--S.days[day] <= 0) delete S.days[day];
     }
-    pendingUndo = null;
-    P.runs[id]--;
-    let k = -1;
-    for (let i = P.log.length - 1; i >= 0; i--) if (P.log[i].f === id) { k = i; break; }
-    if (k >= 0) {
-      const day = P.log.splice(k, 1)[0].d;
-      if (!P.log.some((e) => e.d === day)) P.days = P.days.filter((x) => x !== day);
-    }
-    if (losesStamp) { delete P.stamps[id]; delete P.beltsDone[f.rank]; }
-    save(); paintCard(row); paintBar(); beltProgress();
-    say(losesStamp ? `Run removed. ${f.name} is no longer stamped.` : `Run removed. ${f.name} is at ${P.runs[id]} of ${NEED}.`);
+    hitAt[id] = (hitAt[id] || []).slice(0, levelOf(id));
+    changed(); send({ form: id, delta: -1 });
+    paintCard(row); paintBar(); beltProgress();
+    say(`Run removed. ${f.name} is at ${runsOf(id) % NEED} of ${NEED}, ${runsOf(id)} all-time.`);
   }
 
-  // A stamp is earned: break the board, land the hanko on the card, and check whether the belt is complete.
-  let busy = false;
-  function earned(f, row) {
-    const list = forms().filter((x) => x.rank === f.rank);
-    const levels = window.CLIMB_LEVELS || [];
-    const li = levels.findIndex((L) => L.key === f.rank);
-    const beltDone = li >= 0 && list.length && list.every((x) => P.stamps[x.id]) && !P.beltsDone[f.rank];
-    if (beltDone) { P.beltsDone[f.rank] = new Date().toISOString(); save(); }
-    const L = levels[li];
+  // The fifth run: the big board break plays, then the card's five-count starts again.
+  // Every fifth board (25 runs) is a double break.
+  function boardBroken(f, row, total, firstToday) {
+    const boards = total / NEED, first = boards === 1;
+    hitAt[f.id] = [];
     busy = true;
     const failsafe = setTimeout(() => { busy = false; paintCard(row); paintBar(); beltProgress(); }, 4000);
-    breakBoard({ big: !!beltDone, banner: beltDone ? `${L.short} complete` : f.name, card: row.closest(".card") }, () => {
-      paintCard(row); paintBar(true); beltProgress();
+    breakBoard({ big: boards % 5 === 0, banner: first ? f.name : `${f.name} · board ${boards}`, card: row.closest(".card") }, () => {
+      paintCard(row); paintBar(firstToday); beltProgress();
       const seal = row.closest(".card").querySelector(".card-seal");
-      if (seal && !reduce) seal.classList.add("land");
+      if (seal && first && !reduce) seal.classList.add("land");
     }, () => {
       clearTimeout(failsafe); busy = false;
-      say(beltDone ? `${f.name} stamped. ${L.short} complete.` : `${f.name} stamped.`);
-      // The climber steps up to the next ledge.
-      if (beltDone && li + 1 < levels.length && window.climbGo && !reduce) setTimeout(() => window.climbGo(li + 1), 250);
+      say(`Board broken. ${f.name}: ${plural(boards, "board", "boards")}, ${total} runs all-time.`);
     });
   }
 
   // ---------- The practice board in each card ----------
-  // Each practice run is a strike on a board: every click cracks it a little more, and the run that earns
-  // the stamp breaks it. From brown belt on the board is a cinder block. Drawn in code (canvas), so the
+  // Each practice run is a strike on a board: every click cracks it a little more, and every fifth run
+  // breaks it. From brown belt on the board is a cinder block. Drawn in code (canvas), so the
   // cracks start where the click lands and the board fits any card width.
   const BROWN_AT = () => (window.CLIMB_LEVELS || []).findIndex((L) => L.key === "Brown");
   function breakKind(id) {
@@ -266,7 +250,7 @@
     if (kind === "block") { const top = Math.round(h * 0.2); return { x: 8, y: 4 + top, w: w - 16, h: h - top - 12, top, skew: Math.round(top * 1.1) }; }
     return { x: 6, y: 9, w: w - 12, h: h - 26, edge: 7 };
   }
-  // The cracks a card has: one per run logged toward the stamp, each from where its click landed.
+  // The cracks a card has: one per run logged since the last break, each from where its click landed.
   function cracksFor(id, kind, level, G) {
     const R = rng(hashStr(id + kind)), list = [];
     const hits = hitAt[id] || [];
@@ -362,7 +346,8 @@
       });
     });
   }
-  function levelOf(id) { const runs = P.runs[id] || 0; return P.stamps[id] ? Math.max(0, runs - NEED) % NEED : Math.min(NEED - 1, runs); }
+  // How cracked a card's board is: the runs logged since its last break.
+  function levelOf(id) { return runsOf(id) % NEED; }
   function drawBreak(row) {
     const cv = row.querySelector(".break-cv"), id = row.dataset.form;
     if (!cv) return;
@@ -397,12 +382,12 @@
     };
     requestAnimationFrame(step);
   }
-  // A run that doesn't earn the stamp: the board jolts, flashes where it was struck and a new crack runs out.
+  // A run that doesn't break the board: it jolts, flashes where it was struck and a new crack runs out.
   function strike(row, hx) {
     const id = row.dataset.form, kind = breakKind(id), btn = row.querySelector(".break-btn"), cv = btn && btn.querySelector(".break-cv");
     if (!cv) return;
     const lvl = levelOf(id);
-    if (!P.stamps[id]) { (hitAt[id] = hitAt[id] || [])[lvl - 1] = hx; }
+    if (lvl > 0) (hitAt[id] = hitAt[id] || [])[lvl - 1] = hx;
     if (reduce) return paintBoard(cv, id, kind, lvl);
     btn.classList.remove("hit"); void btn.offsetWidth; btn.classList.add("hit");
     const t0 = performance.now(), D = 260;
@@ -415,7 +400,7 @@
     };
     requestAnimationFrame(step);
   }
-  // The run that earns the stamp: the board (or block) splits in two at the strike and the halves fall away.
+  // The fifth run: the board (or block) splits in two at the strike and the halves fall away.
   function smash(row, hx, done) {
     const id = row.dataset.form, kind = breakKind(id), btn = row.querySelector(".break-btn"), cv = btn && btn.querySelector(".break-cv");
     if (!cv || reduce || !cv.getContext || !cv.getContext("2d")) return done();
@@ -450,6 +435,13 @@
   live.className = "sr-only"; live.setAttribute("aria-live", "polite");
   document.body.append(live);
   function say(t) { live.textContent = ""; setTimeout(() => (live.textContent = t), 30); }
+  // A short message everyone can see, for a save that didn't go through.
+  let noteEl = null, noteTimer = null;
+  function note(t) {
+    if (!noteEl) { noteEl = document.createElement("p"); noteEl.className = "save-note"; noteEl.setAttribute("role", "alert"); document.body.append(noteEl); }
+    noteEl.textContent = t; noteEl.classList.add("on");
+    clearTimeout(noteTimer); noteTimer = setTimeout(() => noteEl.classList.remove("on"), 6000);
+  }
 
   // ---------- The board break ----------
   const overlay = document.createElement("div");
@@ -575,7 +567,7 @@
     crack = []; const steps = 14;
     for (let i = 0; i <= steps; i++) { const t = i / steps; crack.push([B.w * 0.5 + (Math.random() - 0.5) * B.w * 0.07 + (i % 2 ? 3 : -3), t * (B.h + B.edge)]); }
   }
-  // Boards stacked: one for a stamp, two for a belt.
+  // Boards stacked: one for a break, two for every fifth break.
   const stack = (big) => (big ? [0, 1] : [0]);
   const stackH = () => B.h + B.edge;
   function halfPath(g, side) {
@@ -635,7 +627,7 @@
   const c01 = (v) => Math.max(0, Math.min(1, v));
 
   // Timeline in ms: fist lands at 240, the board splits at 285, KIAI at 330, the overlay lifts from 1000
-  // and the stamp lands on the card at about 1150. A belt break runs a little longer and stronger.
+  // and the stamp lands on the card at about 1150. A double break runs a little longer and stronger.
   function breakBoard(o, onStamp, onDone) {
     banner.textContent = o.banner;
     overlay.classList.toggle("big", o.big);
@@ -687,4 +679,5 @@
   }
 
   paintBar();
+  load();
 })();

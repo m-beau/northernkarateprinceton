@@ -1,3 +1,19 @@
-name = "nks-princeton"
+# Must match the project's name in Cloudflare Pages.
+name = "northernkarateprinceton"
 compatibility_date = "2024-01-01"
 pages_build_output_dir = "./dist"
+
+# The database behind the curriculum sign-in at /kata/ (members, sign-in links, saved progress).
+# Created with `npx wrangler d1 create nks-kata`. The binding must stay "DB": that is the name
+# the code uses (env.DB), whatever name wrangler suggests. See DEPLOYMENT.md.
+[[d1_databases]]
+binding = "DB"
+database_name = "nks-kata"
+database_id = "3f7c18fc-ff8e-4c70-ba0c-9a6d3a5d4d82"
+
+# Not secret. The secret settings (RESEND_API_KEY, ADMIN_EMAIL, TURNSTILE_SECRET) are set in
+# Cloudflare, never in this file.
+[vars]
+EMAIL_FROM = "Northern Karate Princeton <maxime@northernkarateprinceton.com>"
+# The spam check on the sign-in form. Its partner, TURNSTILE_SECRET, is set in Cloudflare.
+TURNSTILE_SITE_KEY = "0x4AAAAAAG5jSEJqUe-BwyV0"

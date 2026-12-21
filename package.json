@@ -6,7 +6,11 @@
     "dev": "astro dev",
     "dev:wrangler": "astro build && wrangler pages dev dist --compatibility-date=2024-01-01",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "db:local": "wrangler d1 execute nks-kata --local --file=server/kata/schema.sql",
+    "db:remote": "wrangler d1 execute nks-kata --remote --file=server/kata/schema.sql",
+    "db:upgrade:local": "wrangler d1 execute nks-kata --local --file=server/kata/upgrade-2.sql",
+    "db:upgrade:remote": "wrangler d1 execute nks-kata --remote --file=server/kata/upgrade-2.sql"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",

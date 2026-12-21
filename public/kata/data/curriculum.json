@@ -8,10 +8,11 @@
    "rank": "Shodan (1st)",
    "category": "Kata",
    "name": "Heian Shodan/Nidan/Sandan/Yondan/Godan (Hidari)",
-   "meaning": "Peaceful Mind Level 1/2/3/4/5 (APP)",
+   "meaning": "Peaceful Mind Level 1/2/3/4/5",
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Pinan",
    "videos": [
     {
      "id": "b895xrRJmEA",
@@ -65,10 +66,11 @@
    "rank": "Shodan (1st)",
    "category": "Kata",
    "name": "Heian Shodan/Nidan/Sandan/Yondan/Godan (Migi)",
-   "meaning": "Peaceful Mind Level 1/2/3/4/5 (APP)",
+   "meaning": "Peaceful Mind Level 1/2/3/4/5",
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Pinan",
    "videos": []
   },
   {
@@ -77,10 +79,11 @@
    "rank": "Shodan (1st)",
    "category": "Kata",
    "name": "Bas-sai Dai",
-   "meaning": "To Penetrate a Fortress - Greater (APP)",
+   "meaning": "To Penetrate a Fortress - Greater",
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Passai",
    "videos": [
     {
      "id": "aFzMhzozzFk",
@@ -98,10 +101,11 @@
    "rank": "Shodan (1st)",
    "category": "Kata",
    "name": "Ji-on",
-   "meaning": "Temple Bell Sound (APP)",
+   "meaning": "Temple Bell Sound",
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Jion_kata_group",
    "videos": [
     {
      "id": "XwhLn-LRBz0",
@@ -119,10 +123,11 @@
    "rank": "Shodan (1st)",
    "category": "Kata",
    "name": "Em-pi",
-   "meaning": "Flying Swallow (APP)",
+   "meaning": "Flying Swallow",
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Enpi_(kata)",
    "videos": [
     {
      "id": "VVLsBCkVtrE",
@@ -140,10 +145,11 @@
    "rank": "Shodan (1st)",
    "category": "Kata",
    "name": "Kan-ku Dai",
-   "meaning": "To View the Sky - Greater (APP)",
+   "meaning": "To View the Sky - Greater",
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/K%C5%ABsank%C5%AB_(kata)",
    "videos": [
     {
      "id": "hSuCuHWBEmQ",
@@ -161,10 +167,11 @@
    "rank": "Shodan (1st)",
    "category": "Kata",
    "name": "Kan-ku Sho",
-   "meaning": "To View the Sky - Lesser (APP)",
+   "meaning": "To View the Sky - Lesser",
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/K%C5%ABsank%C5%AB_(kata)",
    "videos": [
     {
      "id": "4tDelb_Vwr8",
@@ -186,6 +193,7 @@
    "notes": "DVD 19:45",
    "style": "Kobudo",
    "weapon": "Bo - 1",
+   "about": "https://web.archive.org/web/20231201160608/https://ryukyu-bugei.com/?p=6341",
    "videos": [
     {
      "id": "VHwIM5HRwXw",
@@ -206,6 +214,7 @@
    "notes": "Brown Stripe 14:44",
    "style": "Kobudo",
    "weapon": "Sai - 1",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Sai",
    "videos": [
     {
      "id": "aYrVpozV59M",
@@ -226,6 +235,7 @@
    "notes": "DVD 16:25",
    "style": "Kobudo",
    "weapon": "Tonfa - 1",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Tonfa",
    "videos": [
     {
      "id": "kCnSSDoL0s4",
@@ -242,10 +252,11 @@
    "rank": "Nidan (2nd)",
    "category": "Kata",
    "name": "San-chin",
-   "meaning": "3 Battles (DVD 11:24)",
-   "notes": "",
-   "style": "Goju Ryu",
+   "meaning": "3 Battles",
+   "notes": "DVD 11:24",
+   "style": "Goju-ryu",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Sanchin",
    "videos": [
     {
      "id": "gIzkP51BXo8",
@@ -263,10 +274,11 @@
    "rank": "Nidan (2nd)",
    "category": "Kata",
    "name": "Wan-su Dai",
-   "meaning": "Flying Swallow - Greater (DVD 3:33)",
-   "notes": "",
+   "meaning": "Flying Swallow - Greater",
+   "notes": "DVD 3:33",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Wansh%C5%AB",
    "videos": [
     {
      "id": "Pq8xJp1U2i4",
@@ -284,10 +296,11 @@
    "rank": "Nidan (2nd)",
    "category": "Kata",
    "name": "Sei-un-chin",
-   "meaning": "Conquer Over Distance (DVD 7:34)",
-   "notes": "",
-   "style": "Goju Ryu",
+   "meaning": "Conquer Over Distance",
+   "notes": "DVD 7:34",
+   "style": "Goju-ryu",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Seiunchin",
    "videos": [
     {
      "id": "gYz-NK6sPgc",
@@ -318,6 +331,7 @@
    "notes": "DVD 3:57",
    "style": "Kobudo",
    "weapon": "Bo - 2",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#B%C5%8D",
    "videos": [
     {
      "id": "qPpI7SVJNuo",
@@ -338,6 +352,7 @@
    "notes": "DVD 7:29",
    "style": "Kobudo",
    "weapon": "Sai - 2",
+   "about": "https://en.wikipedia.org/wiki/Matayoshi_Kobudo#Weapons_and_kata",
    "videos": [
     {
      "id": "bGQh85ISlHw",
@@ -358,6 +373,7 @@
    "notes": "DVD 12:31",
    "style": "Kobudo",
    "weapon": "Tonfa - 2",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Tonfa",
    "videos": [
     {
      "id": "UOTQL4nLBHk",
@@ -379,6 +395,7 @@
    "notes": "DVD 20:49",
    "style": "Kobudo",
    "weapon": "Eku - 1",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Eku",
    "videos": [
     {
      "id": "WzHdIiLc7rQ",
@@ -395,10 +412,11 @@
    "rank": "Sandan (3rd)",
    "category": "Kata",
    "name": "Ni-sei-shi (aka Ni-ju-shi-ho)",
-   "meaning": "24 Steps (DVD 20:56)",
-   "notes": "",
+   "meaning": "24 Steps",
+   "notes": "DVD 20:56",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Nij%C5%ABshiho",
    "videos": []
   },
   {
@@ -407,10 +425,11 @@
    "rank": "Sandan (3rd)",
    "category": "Kata",
    "name": "Sei-pai",
-   "meaning": "18 Steps (DVD 24:11)",
-   "notes": "",
-   "style": "Goju Ryu",
+   "meaning": "18 Steps",
+   "notes": "DVD 24:11",
+   "style": "Goju-ryu",
    "weapon": "",
+   "about": "https://web.archive.org/web/20240424065646/https://ryukyu-bugei.com/?p=9394",
    "videos": [
     {
      "id": "7J-7XZcH71E",
@@ -427,10 +446,11 @@
    "rank": "Sandan (3rd)",
    "category": "Kata",
    "name": "Ro-hai",
-   "meaning": "Sign of the Heron (DVD 17:16)",
-   "notes": "",
+   "meaning": "Sign of the Heron",
+   "notes": "DVD 17:16",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/R%C5%8Dhai",
    "videos": [
     {
      "id": "439721740627224",
@@ -453,6 +473,7 @@
    "notes": "DVD 23:35",
    "style": "Kobudo",
    "weapon": "Bo - 3",
+   "about": "https://web.archive.org/web/20240225015907/https://ryukyu-bugei.com/?p=3954",
    "videos": [
     {
      "id": "qPpI7SVJNuo",
@@ -473,6 +494,7 @@
    "notes": "DVD 26:23",
    "style": "Kobudo",
    "weapon": "Sai - 3",
+   "about": "https://en.wikipedia.org/wiki/Chatan_Yara",
    "videos": [
     {
      "id": "9zRzOEMnSrs",
@@ -493,6 +515,7 @@
    "notes": "DVD 33:54",
    "style": "Kobudo",
    "weapon": "Tekko - 1",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Tekko",
    "videos": []
   },
   {
@@ -505,6 +528,7 @@
    "notes": "DVD 17:12",
    "style": "Kobudo",
    "weapon": "Nunchaku - 1",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Nunchaku",
    "videos": []
   },
   {
@@ -517,6 +541,7 @@
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Goj%C5%ABshiho",
    "videos": [
     {
      "id": "224612021775391",
@@ -537,8 +562,9 @@
    "name": "San-sei-ryu",
    "meaning": "36 Steps",
    "notes": "",
-   "style": "Goju Ryu",
+   "style": "Goju-ryu",
    "weapon": "",
+   "about": "https://www.gkrkarate.com/about-gkr/brown-belt-1st-kyu/introduction-to-kata-sanseru/",
    "videos": []
   },
   {
@@ -547,10 +573,11 @@
    "rank": "Yondan (4th)",
    "category": "Kata",
    "name": "Unsu",
-   "meaning": "Hands of a Cloud (DVD 28:00)",
-   "notes": "",
+   "meaning": "Hands of a Cloud",
+   "notes": "DVD 28:00",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Uns%C5%AB",
    "videos": [
     {
      "id": "224612021775391",
@@ -573,6 +600,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo - 4",
+   "about": "https://web.archive.org/web/20240224203840/https://ryukyu-bugei.com/?p=9839",
    "videos": [
     {
      "id": "Pq8xJp1U2i4",
@@ -601,6 +629,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Kama - 1",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Kama",
    "videos": []
   },
   {
@@ -613,6 +642,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Tonfa - 3",
+   "about": "https://selfdefensekarate.org/index.php/Hamahiga_no_Tonfa",
    "videos": [
     {
      "id": "62m2BIACVGs",
@@ -633,6 +663,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Eku - 2",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Eku",
    "videos": [
     {
      "id": "CimkzSTZNe4",
@@ -653,6 +684,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Nunchaku - 2",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Nunchaku",
    "videos": [
     {
      "id": "WaMarcgGZIY",
@@ -673,6 +705,7 @@
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/S%C5%8Dchin",
    "videos": []
   },
   {
@@ -683,8 +716,9 @@
    "name": "Kururunfa",
    "meaning": "Forever",
    "notes": "",
-   "style": "Goju Ryu",
+   "style": "Goju-ryu",
    "weapon": "",
+   "about": "https://www.gkrkarate.com/about-gkr/black-belt-1st-dan/introduction-to-kururunfa/",
    "videos": [
     {
      "id": "lcVvwK-W1ts",
@@ -705,6 +739,7 @@
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Wankan",
    "videos": [
     {
      "id": "224612021775391",
@@ -727,6 +762,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo - 5",
+   "about": "https://www.thekaratepage.com/sueyoshi-no-kon-soeishi-no-kon-and-shiishi-no-kon",
    "videos": [
     {
      "id": "aREsqpwZGrw",
@@ -747,6 +783,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Nuntibo - 1",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Nunti_Bo",
    "videos": [
     {
      "id": "gX7jUjSuH-M",
@@ -767,6 +804,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Kama - 2",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Kama",
    "videos": [
     {
      "id": "-y7fJPUH4cQ",
@@ -787,6 +825,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Timbei - 1",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Tinbe-rochin",
    "videos": [
     {
      "id": "M8m_a8qu-NE",
@@ -807,6 +846,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Eku - 3",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Eku",
    "videos": [
     {
      "id": "P2niGL3ojLU",
@@ -825,8 +865,9 @@
    "name": "Superunpei",
    "meaning": "108 Steps",
    "notes": "",
-   "style": "Goju Ryu",
+   "style": "Goju-ryu",
    "weapon": "",
+   "about": "https://worldbudokan.com/worlbudokanhome/articles-2/suparinpei/",
    "videos": [
     {
      "id": "668922163936936",
@@ -849,6 +890,7 @@
    "notes": "",
    "style": "",
    "weapon": "",
+   "about": "https://kickasssuec.blogspot.com/2012/06/kata-nipaipo-karate-er-shi-ba-white.html",
    "videos": [
     {
      "id": "668922163936936",
@@ -871,6 +913,7 @@
    "notes": "",
    "style": "",
    "weapon": "",
+   "about": "https://worldbudokan.com/worlbudokanhome/articles-2/china-and-the-origins-of-okinawan-white-crane-kenpo-part-1/",
    "videos": [
     {
      "id": "MeCUi4vtq20",
@@ -891,6 +934,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#B%C5%8D",
    "videos": []
   },
   {
@@ -903,6 +947,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo",
+   "about": "https://web.archive.org/web/20240417132128/https://ryukyu-bugei.com/?p=7553",
    "videos": [
     {
      "id": "MOW1nbPwo58",
@@ -923,6 +968,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Sai",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Sai",
    "videos": [
     {
      "id": "sMJ1h4GdqF0",
@@ -943,6 +989,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Sai",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Sai",
    "videos": []
   },
   {
@@ -955,6 +1002,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Suruchin",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Suruchin",
    "videos": []
   },
   {
@@ -967,6 +1015,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Jiffa",
+   "about": "",
    "videos": []
   },
   {
@@ -979,6 +1028,7 @@
    "notes": "",
    "style": "",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Annan_(kata)",
    "videos": []
   },
   {
@@ -991,6 +1041,7 @@
    "notes": "",
    "style": "",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Passai",
    "videos": []
   },
   {
@@ -1003,6 +1054,7 @@
    "notes": "",
    "style": "",
    "weapon": "",
+   "about": "",
    "videos": []
   },
   {
@@ -1015,6 +1067,7 @@
    "notes": "",
    "style": "",
    "weapon": "",
+   "about": "",
    "videos": []
   },
   {
@@ -1027,6 +1080,7 @@
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Chint%C5%8D",
    "videos": []
   },
   {
@@ -1039,6 +1093,7 @@
    "notes": "",
    "style": "Shotokan",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Naihanchi",
    "videos": []
   },
   {
@@ -1051,6 +1106,7 @@
    "notes": "",
    "style": "",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Sanchin",
    "videos": [
     {
      "id": "7id0LMS9L74",
@@ -1071,6 +1127,7 @@
    "notes": "",
    "style": "",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Seisan",
    "videos": [
     {
      "id": "616339348006871",
@@ -1093,6 +1150,7 @@
    "notes": "",
    "style": "",
    "weapon": "",
+   "about": "",
    "videos": []
   },
   {
@@ -1103,8 +1161,9 @@
    "name": "Tensho",
    "meaning": "",
    "notes": "",
-   "style": "Goju Ryu",
+   "style": "Goju-ryu",
    "weapon": "",
+   "about": "https://en.wikipedia.org/wiki/Tensho_(kata)",
    "videos": []
   },
   {
@@ -1117,6 +1176,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#B%C5%8D",
    "videos": [
     {
      "id": "sfKrw0TXIrg",
@@ -1137,6 +1197,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Nunti_Bo",
    "videos": [
     {
      "id": "TYcD-yP9sMQ",
@@ -1157,6 +1218,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo",
+   "about": "https://web.archive.org/web/20231201160608/https://ryukyu-bugei.com/?p=6341",
    "videos": [
     {
      "id": "naE4Q6weZEs",
@@ -1177,6 +1239,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo",
+   "about": "https://web.archive.org/web/20231201160608/https://ryukyu-bugei.com/?p=6341",
    "videos": []
   },
   {
@@ -1189,6 +1252,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo",
+   "about": "https://web.archive.org/web/20231201160608/https://ryukyu-bugei.com/?p=6341",
    "videos": []
   },
   {
@@ -1201,6 +1265,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo",
+   "about": "https://web.archive.org/web/20240225023648/https://ryukyu-bugei.com/?p=10263",
    "videos": [
     {
      "id": "0CWUoASHqJM",
@@ -1221,6 +1286,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#B%C5%8D",
    "videos": []
   },
   {
@@ -1233,6 +1299,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Sai",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Sai",
    "videos": [
     {
      "id": "aYrVpozV59M",
@@ -1253,6 +1320,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Sai",
+   "about": "https://en.wikipedia.org/wiki/Matayoshi_Kobudo#Weapons_and_kata",
    "videos": []
   },
   {
@@ -1265,6 +1333,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Sai",
+   "about": "https://en.wikipedia.org/wiki/Matayoshi_Kobudo#Weapons_and_kata",
    "videos": [
     {
      "id": "bGQh85ISlHw",
@@ -1285,6 +1354,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Sai",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Sai",
    "videos": []
   },
   {
@@ -1297,6 +1367,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Tonfa",
+   "about": "https://en.wikipedia.org/wiki/Matayoshi_Kobudo#Weapons_and_kata",
    "videos": []
   },
   {
@@ -1309,6 +1380,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Eku",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Eku",
    "videos": [
     {
      "id": "HweP1wpI5LY",
@@ -1329,6 +1401,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Eku",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Eku",
    "videos": []
   },
   {
@@ -1341,6 +1414,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Eku",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Eku",
    "videos": [
     {
      "id": "577037663170904",
@@ -1363,6 +1437,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Nunchaku",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Nunchaku",
    "videos": []
   },
   {
@@ -1375,6 +1450,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Nunchaku",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Nunchaku",
    "videos": []
   },
   {
@@ -1387,6 +1463,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Nunchaku",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Nunchaku",
    "videos": []
   },
   {
@@ -1399,6 +1476,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Kama",
+   "about": "https://en.wikipedia.org/wiki/Okinawan_kobud%C5%8D#Kama",
    "videos": []
   },
   {
@@ -1411,6 +1489,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Kama",
+   "about": "https://en.wikipedia.org/wiki/Matayoshi_Kobudo#Weapons_and_kata",
    "videos": []
   },
   {
@@ -1423,6 +1502,7 @@
    "notes": "",
    "style": "Kobudo",
    "weapon": "Bo",
+   "about": "https://web.archive.org/web/20240424072812/https://ryukyu-bugei.com/?p=11634",
    "videos": [
     {
      "id": "E44YmpSf9FA",
@@ -1727,13 +1807,13 @@
  "selfDefenceVideos": {
   "Basic": {
    "id": "qbJefqRueuY",
-   "title": "Basic Self Defence",
+   "title": "Basic Self-Defense",
    "channel": "Northern Karate Markham",
    "confidence": "confirmed"
   },
   "Intermediate": {
    "id": "L4mq2Ltmgd8",
-   "title": "Intermediate Self Defence",
+   "title": "Intermediate Self-Defense",
    "channel": "Northern Karate Markham",
    "confidence": "confirmed"
   }

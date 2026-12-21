@@ -4,40 +4,19 @@
   <meta charset="utf-8">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kata Curriculum · Prototype</title>
-  <meta name="claude:search" content="A karate kata and kobudo curriculum reference arranged by belt stage, from Shodan to Rokudan plus optional forms and self-defence drills. Each form shows its meaning, notes and a linked demonstration video where one exists. A sticky mountain climb shows the climb through each black belt rank and its title. Like a dojo syllabus or grading guide.">
+  <title>Members space | Northern Karate Princeton</title>
+  <meta name="claude:search" content="A karate kata and kobudo curriculum reference arranged by belt stage, from Shodan to Rokudan plus optional forms and self-defense drills. Each form shows its meaning, notes and a linked demonstration video where one exists. A sticky mountain climb shows the climb through each black belt rank and its title. Like a dojo syllabus or grading guide.">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
-    // Sign-in screen: until a student is signed in, hide the curriculum before the page draws (auth.js runs the screen).
-    // nks-preview is only set by the "look around" button that preview copies of the app offer.
-    try { if (!localStorage.getItem("sb-zzwwsylmewwetplactmt-auth-token") && !sessionStorage.getItem("nks-preview")) document.documentElement.dataset.auth = "locked"; } catch (e) { document.documentElement.dataset.auth = "locked"; }
-  </script>
-  <script>
     // Dark mode: use the saved choice, or the device setting, before the page draws.
     try { const m = localStorage.getItem("kata-mode") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.mode = m; } catch (e) {}
   </script>
 </head>
 <body>
-  <!-- Sign-in screen. Shown instead of the curriculum until a student signs in with an emailed link. -->
-  <section class="auth-gate" id="authGate" aria-labelledby="gateTitle">
-    <div class="gate-card">
-      <img class="gate-logo" src="img/nks-logo.png" alt="Northern Karate Schools">
-      <p class="eyebrow">Northern Karate Princeton</p>
-      <h1 id="gateTitle">Kata curriculum</h1>
-      <p class="gate-note">Sign in with your email to see the curriculum. We'll email you a link, no password needed.</p>
-      <form class="auth-email gate-form" novalidate>
-        <label for="gateEmail">Email</label>
-        <input id="gateEmail" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-        <button type="submit" class="auth-primary">Email me a sign-in link</button>
-      </form>
-      <p class="auth-msg" role="status" aria-live="polite"></p>
-      <p class="gate-back"><a href="../">Back to Northern Karate Princeton</a></p>
-    </div>
-  </section>
   <div class="loader" id="loader" role="status" aria-live="polite">
     <img src="img/nks-logo.png" alt="Northern Karate Schools">
     <p class="loader-text">Loading the curriculum</p>
@@ -50,13 +29,13 @@
     <div class="brand">
       <div class="seal" aria-hidden="true"><span>型</span></div>
       <div>
-        <p class="eyebrow" id="brandEyebrow">Curriculum reference</p>
-        <h1 id="brandTitle">Kata Curriculum</h1>
-        <p class="tagline" id="brandTagline">What good looks like, stage by stage.</p>
+        <p class="eyebrow" id="brandEyebrow">Members space</p>
+        <h1 id="brandTitle">Northern Karate Schools Curriculum</h1>
+        <p class="tagline" id="brandTagline">Katas, Kobudo, Self-defense: cherish the past, discover the future | Onko Chishin <span lang="ja">温故 知新</span></p>
       </div>
     </div>
     <div class="top-actions">
-      <div class="streak-tile" id="streakTile" role="status"></div>
+      <button type="button" class="streak-tile" id="streakTile"></button>
       <button type="button" class="mode-toggle" id="modeToggle" aria-pressed="false">
         <svg class="sun-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
@@ -80,7 +59,7 @@
   <main id="stages"></main>
 
   <footer class="foot">
-    <p>Prototype built from the NKS kata spreadsheet (Core kata, Core self-defence and Optional tabs). Kata are placed by belt as in the Northern Karate student guide. The “What good looks like” notes and the rank titles are drafts for the school to confirm.</p>
+    <p>Prototype built from the NKS kata spreadsheet (Core kata, Core self-defense and Optional tabs). Kata are placed by belt as in the Northern Karate student guide. The “What good looks like” notes and the rank titles are drafts for the school to confirm.</p>
   </footer>
 
   <dialog id="player" aria-label="Video player">
@@ -109,9 +88,10 @@
   </dialog>
 
   <!-- app.js first: it sets window.RANK_TITLES, which mountain.js reads when it builds the trail. -->
-  <!-- Sign-in: supabase-js (MIT, see vendor/supabase.LICENSE), then auth.js. Both before games.js. -->
-  <script src="vendor/supabase.js"></script>
+  <!-- api/session sets window.NKS_USER (who is signed in), then auth.js. Both before games.js. -->
+  <script src="api/session"></script>
   <script src="auth.js"></script>
+  <script src="forms.js"></script>
   <script src="app.js"></script>
   <script src="mountain.js"></script>
   <script src="games.js"></script>

@@ -360,7 +360,7 @@
 
   // Where the reader is: a reading line just under the sticky header. The climber is at a ledge when that
   // belt's stage reaches the line, and part of the way to the next ledge in between.
-  // Optional forms and self defence are side paths, so they don't move the climber.
+  // Optional forms and self-defense are side paths, so they don't move the climber.
   function onScroll() {
     const line = stickyH() + 80;
     const maxS = Math.max(0, document.documentElement.scrollHeight - innerHeight);

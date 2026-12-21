@@ -104,7 +104,7 @@ npm install -g wrangler
 wrangler login
 
 # Deploy
-wrangler pages deploy dist --project-name=nks-princeton
+wrangler pages deploy dist --project-name=northernkarateprinceton
 ```
 
 ## Configuration Checklist
