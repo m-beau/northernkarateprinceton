@@ -1,0 +1,104 @@
+/* The administrator's student database (/kata/admin). The page's frame and colours come from
+   server/kata/pages.js; this file styles the tables and their controls. */
+/* The card never grows wider than the window: a wide table scrolls inside its own box. */
+main { grid-template-columns: minmax(0, 1fr); }
+.card.full { width: min(1400px, 100%); min-width: 0; justify-self: center; padding: 28px 24px 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#msg { position: sticky; top: 0; z-index: 3; margin: 0 0 4px; padding: 8px 0; background: var(--paper); font-weight: 600; }
+body.saving { cursor: progress; }
+body.saving .db button, body.saving .db select, body.saving .db input { pointer-events: none; opacity: .6; }
+h3 { font-size: 15px; margin: 24px 0 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.small-note { font-size: 13.5px; margin-bottom: 10px; }
+
+/* Waiting for approval: first on the page, marked in red when somebody is waiting. */
+.pending-box h2 { margin-top: 12px; }
+#pending.has { border-left: 4px solid var(--red); padding-left: 14px; background: #fdf3f5; border-radius: 0 8px 8px 0; }
+.pend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 12px 12px 0; border-top: 1px solid var(--line); }
+#pending.has .pend:first-child { border-top: 0; }
+.acts button.armed, button.small.armed { background: var(--black); border-color: var(--black); color: #fff; }
+
+/* Heading row, view switch, search */
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 30px 0 10px; }
+.tools h2 { margin: 0; font-size: 20px; }
+.seg { display: inline-flex; border: 1px solid var(--black); border-radius: 6px; overflow: hidden; }
+.seg button { min-height: 38px; padding: 6px 16px; border: 0; background: #fff; color: var(--black); font-weight: 600; font-size: 14px; }
+.seg button[aria-pressed="true"] { background: var(--black); color: #fff; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 0 0 12px; }
+.filters input[type=search] { flex: 1 1 240px; max-width: 360px; min-height: 40px; padding: 8px 12px; font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: 6px; }
+.check { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; font-size: 14px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--red); }
+
+/* Tables */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table.db { width: 100%; border-collapse: collapse; font-size: 14px; }
+.db th, .db td { padding: 7px 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: nowrap; }
+.db thead th { border-top: 0; background: var(--wash); font-size: 12.5px; font-weight: 700; position: sticky; top: 0; }
+.db .num { text-align: right; font-variant-numeric: tabular-nums; }
+.db td.num { font-weight: 600; }
+.db .date { color: var(--gray); font-size: 13px; }
+.db .email-cell { color: var(--gray); font-size: 13.5px; }
+/* The name stays in view while the other columns scroll sideways. */
+.db td.name-cell, .db:not(.raw) thead th:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--line); }
+.db:not(.raw) thead th:first-child { z-index: 2; }
+.db td.name-cell { background: var(--paper); }
+.db.raw td { position: static; box-shadow: none; }
+/* So do the buttons at the end of each row, on screens wide enough to spare the room. */
+@media (min-width: 900px) {
+  .db td.acts-cell, .db:not(.raw) thead th:last-child { position: sticky; right: 0; z-index: 1; box-shadow: -1px 0 0 var(--line); }
+  .db td.acts-cell { background: var(--paper); }
+}
+.db tbody tr:hover > td { background: #fafafa; }
+.db tr.out > td { background: #f7f7f7; }
+.db tr.out .cell-input, .db tr.out .email-cell { color: var(--gray); }
+.db td.empty { border-top: 0; padding: 16px 10px; white-space: normal; }
+.sort { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--black); white-space: nowrap; }
+.sort:hover, .sort.on { color: var(--red); }
+.name-cell { min-width: 170px; }
+.name-cell .tag { display: block; margin: 2px 0 0 9px; font-size: 11px; }
+.db td.acts-cell { text-align: right; }
+.acts-cell > * { margin-left: 6px; vertical-align: middle; }
+
+/* Fields that can be changed look like fields only when touched, so the table stays calm. */
+.db input.cell-input, .kata-add input.cell-input { width: 100%; min-width: 150px; min-height: 34px; padding: 4px 8px; font: inherit; font-size: 14px; font-weight: 600; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--black); }
+.db input.cell-input:hover, .db input.cell-input:focus { border-color: var(--line); background: #fff; }
+.cell-select { min-height: 34px; max-width: 200px; padding: 4px 6px; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--black); }
+.kata-add input.date-input { width: auto; min-width: 0; border-color: var(--line); background: #fff; font-weight: 400; }
+button.small { min-height: 34px; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--black); background: #fff; color: var(--black); font-weight: 600; font-size: 13.5px; }
+button.small.go { background: var(--red); border-color: var(--red); color: #fff; }
+button:disabled { opacity: .45; cursor: default; }
+
+/* − n + */
+.step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; background: #fff; overflow: hidden; }
+.step-b { width: 32px; height: 32px; border: 0; background: var(--wash); color: var(--black); font-size: 18px; font-weight: 700; line-height: 1; }
+.step-b:hover:not(:disabled) { background: var(--black); color: #fff; }
+.step-n { min-width: 40px; padding: 0 6px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* A student's kata, opened under their row */
+.db tr.detail > td { background: var(--wash); white-space: normal; padding: 14px 16px 16px; }
+/* The opened panel is as wide as the visible part of the table, wherever it is scrolled to. */
+.katas { position: sticky; left: 16px; width: calc(var(--boxw, 900px) - 34px); max-width: 100%; }
+.db tr.detail:hover > td { background: var(--wash); }
+.katas-h { margin: 0 0 10px; font-size: 14px; }
+.katas-h span { color: var(--gray); }
+.kata-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px 18px; }
+.kata-list li { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+.kata-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.kata-boards { flex: 0 0 62px; color: var(--gray); font-size: 12.5px; }
+.kata-add { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; }
+.kata-add label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; }
+.katas .kata-add { margin: 0; }
+.katas .empty { border-top: 0; padding-top: 0; }
+
+/* Raw tables */
+.raw-tools { margin: 0 0 8px; font-size: 14px; }
+.raw-tools label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; }
+.mono, table.raw thead th { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+.raw-null { color: #999; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.derived { color: var(--gray); font-style: italic; }
+
+@media (max-width: 700px) {
+  .card.full { padding: 22px 14px 18px; }
+  .name-cell { min-width: 150px; }
+  .db input.cell-input { min-width: 120px; }
+  .kata-list { grid-template-columns: 1fr; }
+}

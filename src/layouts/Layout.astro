@@ -54,10 +54,16 @@ const {
           <li><a href="/#instructors">Instructors</a></li>
           <li><a href="/#schedule">Schedule</a></li>
           <li><a href="/#contact">Contact</a></li>
+          <!-- Shown only in the phone menu, where the header buttons are hidden -->
+          <li class="nav-curriculum"><a href="/kata/" class="btn btn-secondary">Members space</a></li>
         </ul>
       </nav>
       
-      <a href="/#contact" class="btn btn-primary header-cta">Free Trial</a>
+      <!-- "Members space" opens the members' kata curriculum at /kata/, which has its own sign-in -->
+      <div class="header-actions">
+        <a href="/kata/" class="btn btn-secondary header-cta">Members space</a>
+        <a href="/#contact" class="btn btn-primary header-cta">Free Trial</a>
+      </div>
       
       <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
         <span></span>
@@ -237,9 +243,25 @@ const {
     width: 100%;
   }
   
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
   .header-cta {
     padding: 0.625rem 1.5rem;
     font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  /* The outlined button's 2px border would make it taller than "Free Trial" */
+  .header-cta.btn-secondary {
+    padding: calc(0.625rem - 2px) calc(1.5rem - 2px);
+  }
+
+  .nav-curriculum {
+    display: none;
   }
   
   .mobile-toggle {
@@ -349,7 +371,32 @@ const {
   }
   
   /* Responsive */
-  @media (max-width: 768px) {
+  /* Laptop widths: two header buttons need the links and buttons a little closer together */
+  @media (min-width: 901px) and (max-width: 1150px) {
+    .header-inner {
+      gap: 1rem;
+    }
+
+    .logo-main {
+      white-space: nowrap;
+    }
+
+    .nav-list {
+      gap: 1.25rem;
+    }
+
+    .header-cta {
+      padding: 0.625rem 1rem;
+    }
+
+    .header-cta.btn-secondary {
+      padding: calc(0.625rem - 2px) calc(1rem - 2px);
+    }
+  }
+
+  /* The menu folds into the ☰ button below 900px: the five links and the two buttons
+     don't fit side by side on anything narrower. */
+  @media (max-width: 900px) {
     .nav {
       position: fixed;
       top: 70px;
@@ -375,14 +422,30 @@ const {
       text-align: center;
     }
     
-    .header-cta {
+    .header-actions {
+      display: none;
+    }
+
+    .nav-curriculum {
+      display: block;
+      padding-top: 1.5rem;
+      border-top: 1px solid #333;
+    }
+
+    .nav-list .nav-curriculum a {
+      padding: 0.625rem 1.5rem;
+    }
+
+    .nav-list .nav-curriculum a::after {
       display: none;
     }
     
     .mobile-toggle {
       display: flex;
     }
-    
+  }
+
+  @media (max-width: 768px) {
     .footer-grid {
       grid-template-columns: 1fr;
       gap: var(--space-md);
